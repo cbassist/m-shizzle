@@ -60,7 +60,7 @@ final class NativeSession {
     var audioTracks: [AVMutableCompositionTrack] = []
     var faders = Array(repeating: Float(1), count: 6)
     var muted = Array(repeating: false, count: 6)
-    var solo: Int? = nil
+    var solos = Array(repeating: false, count: 6)
     let player = AVPlayer()
     var item: AVPlayerItem!
 
@@ -95,7 +95,7 @@ final class NativeSession {
         mix.inputParameters = audioTracks.enumerated().map { index, track in
             let parameters = AVMutableAudioMixInputParameters(track: track)
             let trim = Float(pow(10, (package.manifest.stems[index].default_gain_db ?? 0) / 20))
-            let audible = !muted[index] && (solo == nil || solo == index)
+            let audible = !muted[index] && (!solos.contains(true) || solos[index])
             parameters.setVolume(audible ? trim * faders[index] : 0, at: .zero)
             return parameters
         }
@@ -183,7 +183,12 @@ func decodeMix(_ session: NativeSession) throws -> [String: Any] {
 }
 
 @MainActor
-func probe(_ manifestURL: URL, reportURL: URL) async throws {
+func probe(_ manifestURL: URL, reportURL: URL, outputUID: String? = nil) async throws {
+    let outputs = try AudioOutputs.connected()
+    let systemOutputBefore = try AudioOutputs.defaultUID()
+    if let outputUID, !outputs.contains(where: { $0.uid == outputUID }) {
+        throw ProbeError.invalid("Requested audio output is not connected")
+    }
     let package = try Package(manifestURL)
     var stems: [String: Any] = [:]
     for stem in package.manifest.stems {
@@ -197,6 +202,7 @@ func probe(_ manifestURL: URL, reportURL: URL) async throws {
     print("Native six-stem composition decode passed")
     // Silent real-time transport exercise. Listening is a separate user check.
     session.player.isMuted = true
+    session.player.audioOutputDeviceUniqueID = outputUID
     for _ in 0..<100 {
         if session.item.status != .unknown { break }
         try await Task.sleep(for: .milliseconds(100))
@@ -218,134 +224,55 @@ func probe(_ manifestURL: URL, reportURL: URL) async throws {
         transport.append(["requested_seconds": target, "seek_seconds": actual,
                           "paused_seconds": stopped, "advanced_seconds": stopped - actual])
     }
+    guard session.player.audioOutputDeviceUniqueID == outputUID,
+          try AudioOutputs.defaultUID() == systemOutputBefore else {
+        throw ProbeError.invalid("Output selection readback or system default preservation failed")
+    }
+    let outputReport: [String: Any] = [
+        "selection": outputUID == nil ? "system_default" : "explicit_device",
+        "device_name": outputs.first(where: { $0.uid == (outputUID ?? systemOutputBefore) })?.name ?? "Unavailable",
+        "player_selection_readback_matches": true, "system_default_unchanged": true,
+        "audible_routing_verified": false]
     let result: [String: Any] = ["title": package.manifest.title, "artist": package.manifest.artist,
         "declared_duration": package.manifest.duration, "stems": stems, "video": video,
-        "native_mix": mix, "transport": transport,
+        "native_mix": mix, "transport": transport, "audio_output": outputReport,
         "framework": "Apple AVFoundation / AVFAudio", "transcoded": false,
         "listening_verified": false, "timestamp": ISO8601DateFormatter().string(from: Date())]
     try JSONSerialization.data(withJSONObject: result, options: [.prettyPrinted, .sortedKeys]).write(to: reportURL)
     print("PASS: native decoding, mixing, playback advancement and forward/backward seeking. Report: \(reportURL.path)")
 }
 
-@MainActor
-final class AppDelegate: NSObject, NSApplicationDelegate {
-    var window: NSWindow!
-    var session: NativeSession?
-    let status = NSTextField(labelWithString: "Loading local package…")
-    let video = AVPlayerView()
-    let root = NSStackView()
-
-    func applicationDidFinishLaunching(_ notification: Notification) {
-        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1000, height: 820),
-            styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-        window.title = "Shizzle — Native Playback Check"
-        root.orientation = .vertical
-        root.alignment = .leading
-        root.spacing = 9
-        root.edgeInsets = NSEdgeInsets(top: 16, left: 16, bottom: 16, right: 16)
-        root.translatesAutoresizingMaskIntoConstraints = false
-        window.contentView!.addSubview(root)
-        NSLayoutConstraint.activate([root.leadingAnchor.constraint(equalTo: window.contentView!.leadingAnchor),
-            root.trailingAnchor.constraint(equalTo: window.contentView!.trailingAnchor),
-            root.topAnchor.constraint(equalTo: window.contentView!.topAnchor),
-            root.bottomAnchor.constraint(equalTo: window.contentView!.bottomAnchor)])
-        root.addArrangedSubview(status)
-        video.controlsStyle = .inline
-        root.addArrangedSubview(video)
-        video.widthAnchor.constraint(equalTo: root.widthAnchor, constant: -32).isActive = true
-        video.heightAnchor.constraint(greaterThanOrEqualToConstant: 360).isActive = true
-        window.center()
-        window.makeKeyAndOrderFront(nil)
-        NSApp.activate(ignoringOtherApps: true)
-        Task {
-            do {
-                guard let reference = Bundle.main.url(forResource: "manifest-path", withExtension: "txt") else {
-                    throw ProbeError.invalid("Set the app resource manifest-path.txt to a downloaded package")
-                }
-                let path = try String(contentsOf: reference, encoding: .utf8).trimmingCharacters(in: .whitespacesAndNewlines)
-                let session = try await NativeSession(package: Package(URL(fileURLWithPath: path)))
-                self.session = session
-                video.player = session.player
-                status.stringValue = "\(session.package.manifest.artist) — \(session.package.manifest.title) · Local files · Native playback"
-                buildControls(session)
-            } catch { status.stringValue = "Could not load: \(error)" }
-        }
-    }
-
-    func button(_ title: String, _ selector: Selector, tag: Int = 0) -> NSButton {
-        let button = NSButton(title: title, target: self, action: selector)
-        button.tag = tag
-        return button
-    }
-
-    func buildControls(_ session: NativeSession) {
-        let transport = NSStackView(views: [button("Play / Pause", #selector(togglePlay)),
-            button("−30 seconds", #selector(skip), tag: -30), button("+30 seconds", #selector(skip), tag: 30),
-            button("Restart", #selector(restart)), button("Reset mix", #selector(resetMix))])
-        root.addArrangedSubview(transport)
-        for (index, stem) in session.package.manifest.stems.enumerated() {
-            let label = NSTextField(labelWithString: stem.name)
-            label.widthAnchor.constraint(equalToConstant: 90).isActive = true
-            let slider = NSSlider(value: 1, minValue: 0, maxValue: 1, target: self, action: #selector(changeGain))
-            slider.tag = index
-            slider.setAccessibilityLabel("\(stem.name) level")
-            slider.widthAnchor.constraint(equalToConstant: 420).isActive = true
-            let mute = button("Mute \(stem.name)", #selector(muteStem), tag: index)
-            mute.setButtonType(.toggle)
-            let solo = button("Solo \(stem.name)", #selector(soloStem), tag: index)
-            solo.setButtonType(.toggle)
-            root.addArrangedSubview(NSStackView(views: [label, slider, mute, solo]))
-        }
-        root.addArrangedSubview(NSTextField(labelWithString: "Published files unchanged. Manifest trim is preserved. Master volume starts at 35%."))
-    }
-
-    @objc func togglePlay() {
-        guard let session else { return }
-        session.player.rate == 0 ? session.player.play() : session.player.pause()
-    }
-    @objc func skip(_ sender: NSButton) {
-        guard let session else { return }
-        Task { _ = await session.seek(session.player.currentTime().seconds + Double(sender.tag)) }
-    }
-    @objc func restart() { guard let session else { return }; Task { _ = await session.seek(0) } }
-    @objc func changeGain(_ sender: NSSlider) {
-        session?.faders[sender.tag] = sender.floatValue
-        session?.updateMix()
-    }
-    @objc func muteStem(_ sender: NSButton) {
-        session?.muted[sender.tag] = sender.state == .on
-        session?.updateMix()
-    }
-    @objc func soloStem(_ sender: NSButton) {
-        guard let session else { return }
-        session.solo = sender.state == .on ? sender.tag : nil
-        for row in root.arrangedSubviews.compactMap({ $0 as? NSStackView }) {
-            for button in row.arrangedSubviews.compactMap({ $0 as? NSButton }) where button.action == #selector(soloStem) {
-                button.state = button.tag == session.solo ? .on : .off
-            }
-        }
-        session.updateMix()
-    }
-    @objc func resetMix() {
-        guard let session else { return }
-        session.faders = Array(repeating: 1, count: 6)
-        session.muted = Array(repeating: false, count: 6)
-        session.solo = nil
-        for row in root.arrangedSubviews.compactMap({ $0 as? NSStackView }) {
-            for view in row.arrangedSubviews {
-                if let slider = view as? NSSlider { slider.doubleValue = 1 }
-                if let button = view as? NSButton { button.state = .off }
-            }
-        }
-        session.updateMix()
-    }
-    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
-}
-
 @main
 struct Main {
     @MainActor static func main() async {
-        if CommandLine.arguments.count == 4, CommandLine.arguments[1] == "--probe" {
+        if CommandLine.arguments.count == 3, CommandLine.arguments[1] == "--fetch-track" {
+            do {
+                let path = try await SharedLibrary().package(trackID: CommandLine.arguments[2]) { print($0) }
+                print(path.path)
+            } catch { print("FAIL: shared library download: \(error)"); exit(1) }
+        } else if CommandLine.arguments.count == 3, CommandLine.arguments[1] == "--checks" {
+            do { try await playerChecks(URL(fileURLWithPath: CommandLine.arguments[2])) }
+            catch { print("FAIL: \(error)"); exit(1) }
+        } else if CommandLine.arguments.count == 4, CommandLine.arguments[1] == "--library-probe" {
+            do {
+                let library = SharedLibrary()
+                let tracks = try await library.tracks()
+                let id = CommandLine.arguments[2]
+                guard let track = tracks.first(where: { $0.id == id }) else { throw ProbeError.invalid("Track is not in the shared library") }
+                print("Shared library: \(tracks.count) tracks. Selected: \(track.title)")
+                let manifest = try await library.package(trackID: id) { print($0) }
+                try await probe(manifest, reportURL: URL(fileURLWithPath: CommandLine.arguments[3]))
+            } catch { print("FAIL: shared library playback check: \(error)"); exit(1) }
+        } else if CommandLine.arguments.count == 2, CommandLine.arguments[1] == "--outputs" {
+            do {
+                let data = try JSONEncoder().encode(AudioOutputs.connected())
+                print(String(decoding: data, as: UTF8.self))
+            } catch { print("FAIL: \(error)"); exit(1) }
+        } else if CommandLine.arguments.count == 5, CommandLine.arguments[1] == "--probe-output" {
+            do { try await probe(URL(fileURLWithPath: CommandLine.arguments[2]),
+                reportURL: URL(fileURLWithPath: CommandLine.arguments[4]), outputUID: CommandLine.arguments[3]) }
+            catch { print("FAIL: \(error)"); exit(1) }
+        } else if CommandLine.arguments.count == 4, CommandLine.arguments[1] == "--probe" {
             do { try await probe(URL(fileURLWithPath: CommandLine.arguments[2]), reportURL: URL(fileURLWithPath: CommandLine.arguments[3])) }
             catch { print("FAIL: \(error)"); exit(1) }
         } else {

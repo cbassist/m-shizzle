@@ -19,7 +19,10 @@ another device or processing later.
 Uploading the source is automatic; starting stem separation is an explicit user
 action. An archived source is distinct from a finished, playable library track.
 
-Local stem separation and a finished native player remain follow-on work.
+The initial local stem-separation proof now passes on the Mac GPU; see
+[measured results](../evidence/spikes/mac-stem-separation/README.md) and the
+[integration roadmap](mac-stem-separation-proof-plan.md). Front-end and
+processing integration remain to implement.
 Shared-package compatibility has now passed the initial native check below;
 listening acceptance remains open. Shared media stays on
 `lossless-stem-v1` and `shizzle-browser-v1`.
@@ -302,8 +305,10 @@ the playback path once a track is cached; actual playback improvement is measure
 on this machine. It does not require changing the shared files or adding local
 separation first.
 
-**Local separation:** add a selectable local MLX/MPS worker after acquisition is
-useful. RunPod remains available. User-exported, already-separated material gets
+**Local separation:** first prove the existing `htdemucs_6s` model with native
+PyTorch/MPS using the [current proof plan](mac-stem-separation-proof-plan.md),
+then add it as a selectable processing provider. RunPod remains available.
+User-exported, already-separated material gets
 a separate import path that skips the separator. Both feed the existing shared
 media contracts.
 

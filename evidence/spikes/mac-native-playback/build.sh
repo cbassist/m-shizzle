@@ -6,6 +6,13 @@ build_dir="$repo_dir/output/mac-native-playback"
 app_dir="$build_dir/Shizzle Native Check.app"
 mkdir -p "$app_dir/Contents/MacOS" "$app_dir/Contents/Resources"
 swiftc -O -parse-as-library \
+  "$repo_dir/evidence/spikes/mac-native-playback/AudioOutputs.swift" \
+  "$repo_dir/evidence/spikes/mac-native-playback/VideoPresentation.swift" \
+  "$repo_dir/evidence/spikes/mac-native-playback/SharedLibrary.swift" \
+  "$repo_dir/evidence/spikes/mac-native-playback/LibraryPopover.swift" \
+  "$repo_dir/evidence/spikes/mac-native-playback/RemoteMixer.swift" \
+  "$repo_dir/evidence/spikes/mac-native-playback/NativePlayerApp.swift" \
+  "$repo_dir/evidence/spikes/mac-native-playback/PlayerChecks.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/NativePlayback.swift" \
   -o "$app_dir/Contents/MacOS/NativePlayback"
 cat > "$app_dir/Contents/Info.plist" <<'PLIST'

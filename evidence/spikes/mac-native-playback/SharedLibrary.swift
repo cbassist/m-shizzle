@@ -1,0 +1,190 @@
+import CryptoKit
+import Foundation
+
+struct LibraryTrack: Codable {
+    let id: String
+    let title: String
+    let artist: String
+    let duration: Double
+}
+
+struct LibraryPage: Decodable { let tracks: [LibraryTrack] }
+enum LibraryError: Error { case signInRequired }
+
+struct MediaDownload {
+    let file: String
+    let url: URL
+    let expectedHash: String?
+    let expectedBytes: Int?
+}
+
+actor SharedLibrary {
+    static let origin = URL(string: "https://shizzle.systems")!
+    let network: URLSession
+    private var token: String?
+    let cache: URL
+
+    init() {
+        let config = URLSessionConfiguration.ephemeral
+        config.timeoutIntervalForRequest = 60
+        config.timeoutIntervalForResource = 600
+        network = URLSession(configuration: config)
+        cache = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Shizzle/player/tracks", isDirectory: true)
+    }
+
+    private func api(_ path: String, body: Data? = nil) async throws -> Data {
+        var request = URLRequest(url: Self.origin.appendingPathComponent(path))
+        if let token { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
+        if let body {
+            request.httpMethod = "POST"
+            request.httpBody = body
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        }
+        do {
+            let (data, response) = try await network.data(for: request)
+            guard let response = response as? HTTPURLResponse else { throw ProbeError.invalid("Library response is unavailable") }
+            if response.statusCode == 401 { throw LibraryError.signInRequired }
+            guard response.statusCode == 200 else { throw ProbeError.invalid("Library request failed (HTTP \(response.statusCode))") }
+            guard data.count <= 4 * 1024 * 1024 else { throw ProbeError.invalid("Library response is too large") }
+            return data
+        } catch is URLError {
+            try Task.checkCancellation()
+            // Network errors may contain signed URLs. Show only a fixed message.
+            throw ProbeError.invalid("Could not reach the shared library. Try again.")
+        }
+    }
+
+    func signIn(passcode: String) async throws {
+        let body = try JSONSerialization.data(withJSONObject: ["passcode": passcode])
+        let response = try await api("api/auth", body: body)
+        guard let value = try JSONSerialization.jsonObject(with: response) as? [String: Any],
+              let token = value["token"] as? String else { throw ProbeError.invalid("Sign-in did not return a device token") }
+        self.token = token // Memory only; the URLSession owns the same-origin session cookie.
+    }
+
+    func tracks() async throws -> [LibraryTrack] {
+        try JSONDecoder().decode(LibraryPage.self, from: await api("api/library")).tracks
+    }
+
+    func remoteSocket() -> URLSessionWebSocketTask {
+        var request = URLRequest(url: URL(string: "wss://shizzle.systems/api/remote/ws")!)
+        if let token { request.setValue("shizzle_token=\(token)", forHTTPHeaderField: "Cookie") }
+        let socket = network.webSocketTask(with: request)
+        socket.maximumMessageSize = 4096
+        return socket
+    }
+
+    static func hash(_ url: URL) throws -> (String, Int) {
+        let handle = try FileHandle(forReadingFrom: url)
+        defer { try? handle.close() }
+        var hash = SHA256()
+        var size = 0
+        while let bytes = try handle.read(upToCount: 1024 * 1024), !bytes.isEmpty {
+            hash.update(data: bytes)
+            size += bytes.count
+        }
+        return (hash.finalize().map { String(format: "%02x", $0) }.joined(), size)
+    }
+
+    static func validate(_ item: MediaDownload, at url: URL) throws -> [String: Any] {
+        let (hash, size) = try Self.hash(url)
+        guard size > 0, size <= 512 * 1024 * 1024 else { throw ProbeError.invalid("Downloaded media size is invalid") }
+        if let expected = item.expectedHash, expected.lowercased() != hash {
+            throw ProbeError.invalid("Media integrity check failed: \(item.file)")
+        }
+        if let expected = item.expectedBytes, expected != size {
+            throw ProbeError.invalid("Media size check failed: \(item.file)")
+        }
+        return ["file": item.file, "sha256": hash, "bytes": size,
+                "published_hash_verified": item.expectedHash != nil]
+    }
+
+    func package(trackID: String, progress: @MainActor @Sendable (String) -> Void) async throws -> URL {
+        guard UUID(uuidString: trackID) != nil else { throw ProbeError.invalid("Invalid library track ID") }
+        let data = try await api("api/tracks/\(trackID)/manifest")
+        guard var manifest = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let generation = manifest["generation"] as? Int, generation > 0,
+              manifest["track_id"] as? String == trackID,
+              let video = manifest["video"] as? String,
+              var stems = manifest["stems"] as? [[String: Any]], stems.count == 6,
+              Set(stems.compactMap { $0["id"] as? String }) == Set(["vocals", "drums", "bass", "guitar", "piano", "shizzle"])
+        else { throw ProbeError.invalid("The shared library returned an invalid published package") }
+        let integrity = (manifest["integrity"] as? [String: Any])?["objects"] as? [[String: Any]] ?? []
+        func download(_ reference: String, file: String) throws -> MediaDownload {
+            guard let url = URL(string: reference, relativeTo: Self.origin)?.absoluteURL,
+                  url.scheme == "https", let host = url.host,
+                  host == Self.origin.host || host.hasSuffix(".cloudfront.net"),
+                  url.user == nil, url.password == nil else {
+                throw ProbeError.invalid("The library returned an unsupported media address")
+            }
+            let claim = integrity.first { item in
+                guard let originalFile = item["file"] as? String else { return false }
+                return url.path.hasSuffix("/" + originalFile)
+            }
+            return MediaDownload(file: file, url: url,
+                expectedHash: claim?["sha256"] as? String, expectedBytes: claim?["bytes"] as? Int)
+        }
+        var downloads = [try download(video, file: "video.mp4")]
+        manifest["video"] = "video.mp4"
+        for index in stems.indices {
+            guard let id = stems[index]["id"] as? String, let reference = stems[index]["file"] as? String
+            else { throw ProbeError.invalid("Missing stem reference") }
+            let file = "stems/\(id).m4a"
+            downloads.append(try download(reference, file: file))
+            stems[index]["file"] = file
+        }
+        manifest["stems"] = stems
+        let localManifest = try JSONSerialization.data(withJSONObject: manifest, options: [.prettyPrinted, .sortedKeys])
+        let target = cache.appendingPathComponent(trackID).appendingPathComponent(String(generation))
+        let manifestURL = target.appendingPathComponent("manifest.json")
+        let previousReceipt = try? Data(contentsOf: target.appendingPathComponent("download-receipt.json"))
+        let previous = previousReceipt.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
+        let cachedObjects = previous?["objects"] as? [[String: Any]] ?? []
+        if (try? Data(contentsOf: manifestURL)) == localManifest,
+           downloads.allSatisfy({ item in
+               guard let recorded = cachedObjects.first(where: { $0["file"] as? String == item.file }),
+                     let hash = recorded["sha256"] as? String, let size = recorded["bytes"] as? Int else { return false }
+               let expected = MediaDownload(file: item.file, url: item.url,
+                   expectedHash: item.expectedHash ?? hash, expectedBytes: item.expectedBytes ?? size)
+               return (try? Self.validate(expected, at: target.appendingPathComponent(item.file))) != nil
+           }) {
+            await progress("Ready from this Mac's cache")
+            return manifestURL
+        }
+        let staging = cache.appendingPathComponent(".download-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: staging.appendingPathComponent("stems"), withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: staging) }
+        var receipt: [[String: Any]] = []
+        for (index, download) in downloads.enumerated() {
+            try Task.checkCancellation()
+            await progress("Downloading \(index + 1) of 7: \(download.file)")
+            let temporary: URL
+            let response: URLResponse
+            do { (temporary, response) = try await network.download(from: download.url) }
+            catch {
+                try Task.checkCancellation()
+                throw ProbeError.invalid("Could not download \(download.file). Select the track to retry.")
+            }
+            defer { try? FileManager.default.removeItem(at: temporary) }
+            guard (response as? HTTPURLResponse)?.statusCode == 200 else {
+                throw ProbeError.invalid("Download failed for \(download.file). Select the track to refresh its access link.")
+            }
+            receipt.append(try Self.validate(download, at: temporary))
+            try FileManager.default.moveItem(at: temporary, to: staging.appendingPathComponent(download.file))
+        }
+        try Task.checkCancellation()
+        // Only the media references change in the local manifest; unknown fields
+        // and the original published metadata remain intact. No signed URLs persist.
+        try localManifest.write(to: staging.appendingPathComponent("manifest.json"))
+        try JSONSerialization.data(withJSONObject: ["track_id": trackID, "generation": generation,
+            "objects": receipt, "downloaded_at": ISO8601DateFormatter().string(from: Date())], options: [.prettyPrinted, .sortedKeys])
+            .write(to: staging.appendingPathComponent("download-receipt.json"))
+        _ = try Package(staging.appendingPathComponent("manifest.json"))
+        try FileManager.default.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
+        if FileManager.default.fileExists(atPath: target.path) { try FileManager.default.removeItem(at: target) }
+        try FileManager.default.moveItem(at: staging, to: target)
+        await progress("Ready for native playback")
+        return manifestURL
+    }
+}

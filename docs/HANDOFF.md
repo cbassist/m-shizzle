@@ -1,5 +1,11 @@
 # Current handoff
 
+For the Mac work on `codex/mac-youtube-ingest`, start with the
+[one-song acceptance handoff](mac-one-song-acceptance-handoff.md). The complete
+Star Wars song is already downloaded, locally separated, and converted into
+the shared delivery format. The next task is its prescribed web and native
+playback acceptance, followed by a report; application integration comes later.
+
 Use the [README](../README.md) for the application overview and
 [Setup](SETUP.md) to bring up the API, player, or cloud pipeline.
 
