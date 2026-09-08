@@ -127,13 +127,14 @@ extension AppDelegate {
         drawerHost.alphaValue = 0
         NSAnimationContext.runAnimationGroup { context in context.duration = 0.18; drawerHost.animator().alphaValue = 1 }
         revealControls()
-        if selectedPage == 1 { libraryPopover.refresh() }
+        if selectedPage == 1 { libraryPopover.startRefreshing() } else { libraryPopover.stopRefreshing() }
         if selectedPage == 2 { dashboard.start() } else { dashboard.stop() }
     }
     @objc func closeDrawer() {
         closeDrawerTask?.cancel(); drawer = "none"; drawerPinned = false; selectedPage = 0
         drawerHost.isHidden = true
         dashboard?.stop()
+        libraryPopover?.stopRefreshing()
         // Never retain keyboard focus inside an invisible drawer.
         if let responder = window?.firstResponder as? NSView, responder.isDescendant(of: drawerHost) { window.makeFirstResponder(window.contentView) }
         revealControls()

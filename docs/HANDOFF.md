@@ -1,3 +1,9 @@
+The [shared-library contribution implementation](shared-library.md) adds completed-media
+intake and automatic Mac publication behind a server rollout flag. Selected Mac
+songs are retained locally; metadata-only changes update the saved manifest.
+Production deployment and live Imperial March publication/playback acceptance
+remain pending; see the dated implementation evidence linked from that guide.
+
 # Current handoff
 
 The Mac work now includes the [video-first native player, local import dialog, and iPad remote](mac-native-player.md).

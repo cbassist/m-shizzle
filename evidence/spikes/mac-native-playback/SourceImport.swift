@@ -24,6 +24,7 @@ final class SourceImportController: NSObject, NSTextFieldDelegate {
     let history = NSPopUpButton()
     let detail = NSTextField(wrappingLabelWithString: "")
     let start = NSButton(title: "Process on this Mac", target: nil, action: nil)
+    let publish = NSButton(title: "Publish finished result", target: nil, action: nil)
     let play = NSButton(title: "Load local result", target: nil, action: nil)
     var panel: NSPanel?
     var file: URL?
@@ -57,9 +58,10 @@ final class SourceImportController: NSObject, NSTextFieldDelegate {
         history.target = self; history.action = #selector(selectJob); history.setAccessibilityLabel("Local import jobs")
         start.target = self; start.action = #selector(submit); StudioStyle.decorate(start, symbol: "sparkles", prominent: true)
         play.target = self; play.action = #selector(playResult); StudioStyle.decorate(play, symbol: "play.fill")
+        publish.target = self; publish.action = #selector(publishResult)
         let close = NSButton(title: "Done", target: self, action: #selector(close))
         let inbox = NSButton(title: "Source inbox", target: self, action: #selector(openInbox))
-        let footer = StudioStyle.stack([inbox, NSView(), play, close])
+        let footer = StudioStyle.stack([inbox, NSView(), publish, play, close])
         detail.font = .systemFont(ofSize: 12); detail.textColor = StudioStyle.muted
         let root = StudioStyle.stack([StudioStyle.label("Add to your stage", size: 26, weight: .bold), notice, drop, urlRow, title, artist, start, StudioStyle.label("LOCAL JOBS", size: 10, weight: .bold), history, detail, footer], vertical: true, spacing: 14)
         StudioStyle.pin(root, to: panel.contentView!, inset: 24)
@@ -105,7 +107,7 @@ final class SourceImportController: NSObject, NSTextFieldDelegate {
             let repo = try String(contentsOf: reference, encoding: .utf8).trimmingCharacters(in: .whitespacesAndNewlines)
             let job = directory.appendingPathComponent(UUID().uuidString)
             try FileManager.default.createDirectory(at: job, withIntermediateDirectories: true)
-            var state: [String: Any] = ["title": name, "artist": performer, "stage": "queued", "message": "Waiting for the Mac worker", "created_at": Date().timeIntervalSince1970]
+            var state: [String: Any] = ["automatic_publication": true, "title": name, "artist": performer, "stage": "queued", "message": "Waiting for the Mac worker", "created_at": Date().timeIntervalSince1970]
             if let file { state["file"] = file.path } else { state["url"] = url }
             let process = Process(); process.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
             process.arguments = [repo + "/evidence/spikes/mac-native-playback/import_job.py", job.path]
@@ -142,8 +144,25 @@ final class SourceImportController: NSObject, NSTextFieldDelegate {
         let phase = value["stage"] as? String ?? ""
         let workerGone = (value["worker_pid"] as? Int32).map { kill($0, 0) == -1 && errno == ESRCH } ?? false
         let active = ["queued", "copying", "downloading", "splitting", "verifying"].contains(phase)
-        detail.stringValue = active && workerGone ? "Import interrupted. The source and any completed work are retained on this Mac. Submit again to start a fresh attempt." : value["message"] as? String ?? "Processed videos stay on this Mac. Shared-library upload is not available yet."
+        detail.stringValue = active && workerGone ? "Import interrupted. The source and any completed work are retained on this Mac. Submit again to start a fresh attempt." : value["message"] as? String ?? "Finished songs stay on this Mac and new imports publish automatically."
+        if phase == "local_ready", let job = selectedJob,
+           let data = try? Data(contentsOf: job.appendingPathComponent("publication.json")),
+           let publication = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+           let message = publication["message"] as? String { detail.stringValue = message }
         play.isEnabled = value["stage"] as? String == "local_ready"
+        publish.isEnabled = play.isEnabled && value["automatic_publication"] as? Bool != true
+    }
+    @objc func publishResult() {
+        guard let job = selectedJob else { return }
+        var value = state(job)
+        guard value["stage"] as? String == "local_ready" else { return }
+        value["automatic_publication"] = true
+        do {
+            try JSONSerialization.data(withJSONObject: value, options: [.prettyPrinted])
+                .write(to: job.appendingPathComponent("job.json"), options: .atomic)
+            detail.stringValue = "Finished result queued for shared publication."
+            publish.isEnabled = false
+        } catch { detail.stringValue = "Could not queue publication. The local result is retained." }
     }
     @objc func playResult() {
         guard let job = selectedJob, state(job)["stage"] as? String == "local_ready" else { return }

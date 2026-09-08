@@ -26,6 +26,15 @@ final class LibraryPopover: NSViewController, NSTableViewDataSource, NSTableView
     var onSignIn: () -> Void = {}
     var task: Task<Void, Never>?
     var catalogNotice: String?
+    var refreshTimer: Timer?
+
+    func startRefreshing() {
+        refresh(); refreshTimer?.invalidate()
+        refreshTimer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.refresh() }
+        }
+    }
+    func stopRefreshing() { refreshTimer?.invalidate(); refreshTimer = nil }
 
     init(library: SharedLibrary) { self.library = library; super.init(nibName: nil, bundle: nil) }
     required init?(coder: NSCoder) { fatalError("Library requires a shared catalog") }

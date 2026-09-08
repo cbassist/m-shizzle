@@ -60,6 +60,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     var hideControlsTask: Task<Void, Never>?
     var closeDrawerTask: Task<Void, Never>?
     var sourceImport: SourceImportController!
+    var publicationQueue: PublicationQueue!
 
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -80,6 +81,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         libraryPopover.onSelect = { [weak self] track in self?.load(track) }
         libraryPopover.onSignIn = { [weak self] in
             self?.remote.start()
+            self?.publicationQueue.signInChanged()
             if self?.selectedPage == 2 { self?.dashboard.start() }
         }
         dashboard = WorkflowDashboardViewController(library: library)
@@ -91,6 +93,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         presentation = VideoPresentation(video: video, preview: preview)
         presentation.onExit = { [weak self] in self?.bringVideoBack() }
         sourceImport = SourceImportController()
+        publicationQueue = PublicationQueue(library: library, root: sourceImport.directory)
+        publicationQueue.onPublished = { [weak self] in
+            if self?.drawer == "library" { self?.libraryPopover.refresh() }
+        }
+        publicationQueue.start()
         sourceImport.onReady = { [weak self] path in
             guard let self else { return }; self.loadTask?.cancel()
             self.loadTask = Task { do { try await self.openPackage(path) } catch { self.status.stringValue = "Could not load the local import." } }

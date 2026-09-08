@@ -9,7 +9,7 @@ struct LibraryTrack: Codable {
 }
 
 struct LibraryPage: Decodable { let tracks: [LibraryTrack] }
-enum LibraryError: Error { case signInRequired }
+enum LibraryError: Error { case signInRequired, contributionRejected }
 
 struct PipelineJob: Decodable {
     let jobId: String
@@ -74,17 +74,30 @@ actor SharedLibrary {
     let network: URLSession
     private var token: String?
     let cache: URL
+    let apiLoader: (@Sendable (String, Data?) async throws -> Data)?
+    let uploadHandler: (@Sendable (ContributionUpload, URL) async throws -> Void)?
+    let manifestLoader: (@Sendable (String) async throws -> Data)?
+    let mediaDownloader: (@Sendable (URL) async throws -> (URL, URLResponse))?
 
-    init() {
-        let config = URLSessionConfiguration.ephemeral
+    init(configuration: URLSessionConfiguration = .ephemeral, cacheURL: URL? = nil,
+         apiLoader: (@Sendable (String, Data?) async throws -> Data)? = nil,
+         uploadHandler: (@Sendable (ContributionUpload, URL) async throws -> Void)? = nil,
+         manifestLoader: (@Sendable (String) async throws -> Data)? = nil,
+         mediaDownloader: (@Sendable (URL) async throws -> (URL, URLResponse))? = nil) {
+        self.apiLoader = apiLoader
+        self.uploadHandler = uploadHandler
+        self.manifestLoader = manifestLoader
+        self.mediaDownloader = mediaDownloader
+        let config = configuration
         config.timeoutIntervalForRequest = 60
         config.timeoutIntervalForResource = 600
         network = URLSession(configuration: config)
-        cache = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        cache = cacheURL ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("Shizzle/player/tracks", isDirectory: true)
     }
 
-    private func api(_ path: String, body: Data? = nil, queryItems: [URLQueryItem] = []) async throws -> Data {
+    func api(_ path: String, body: Data? = nil, queryItems: [URLQueryItem] = []) async throws -> Data {
+        if let apiLoader { return try await apiLoader(path, body) }
         var components = URLComponents(url: Self.origin.appendingPathComponent(path), resolvingAgainstBaseURL: false)!
         components.queryItems = queryItems.isEmpty ? nil : queryItems
         var request = URLRequest(url: components.url!)
@@ -98,6 +111,7 @@ actor SharedLibrary {
             let (data, response) = try await network.data(for: request)
             guard let response = response as? HTTPURLResponse else { throw ProbeError.invalid("Library response is unavailable") }
             if response.statusCode == 401 { throw LibraryError.signInRequired }
+            if path.hasPrefix("api/imports"), [413, 422].contains(response.statusCode) { throw LibraryError.contributionRejected }
             guard response.statusCode == 200 else { throw ProbeError.invalid("Library request failed (HTTP \(response.statusCode))") }
             guard data.count <= 4 * 1024 * 1024 else { throw ProbeError.invalid("Library response is too large") }
             return data
@@ -169,9 +183,11 @@ actor SharedLibrary {
                 "published_hash_verified": item.expectedHash != nil]
     }
 
-    func package(trackID: String, progress: @MainActor @Sendable (String) -> Void) async throws -> URL {
+    func package(trackID: String, localCandidate: URL? = nil, progress: @MainActor @Sendable (String) -> Void) async throws -> URL {
         guard UUID(uuidString: trackID) != nil else { throw ProbeError.invalid("Invalid library track ID") }
-        let data = try await api("api/tracks/\(trackID)/manifest")
+        let data: Data
+        if let manifestLoader { data = try await manifestLoader(trackID) }
+        else { data = try await api("api/tracks/\(trackID)/manifest") }
         guard var manifest = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               let generation = manifest["generation"] as? Int, generation > 0,
               manifest["track_id"] as? String == trackID,
@@ -210,15 +226,19 @@ actor SharedLibrary {
         let previousReceipt = try? Data(contentsOf: target.appendingPathComponent("download-receipt.json"))
         let previous = previousReceipt.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
         let cachedObjects = previous?["objects"] as? [[String: Any]] ?? []
-        if (try? Data(contentsOf: manifestURL)) == localManifest,
-           downloads.allSatisfy({ item in
+        // Catalog metadata and expiring access links are not media identity.
+        // Reconcile the local manifest after verifying the seven saved files.
+        if downloads.allSatisfy({ item in
                guard let recorded = cachedObjects.first(where: { $0["file"] as? String == item.file }),
                      let hash = recorded["sha256"] as? String, let size = recorded["bytes"] as? Int else { return false }
                let expected = MediaDownload(file: item.file, url: item.url,
                    expectedHash: item.expectedHash ?? hash, expectedBytes: item.expectedBytes ?? size)
                return (try? Self.validate(expected, at: target.appendingPathComponent(item.file))) != nil
            }) {
-            await progress("Ready from this Mac's cache")
+            if (try? Data(contentsOf: manifestURL)) != localManifest {
+                try localManifest.write(to: manifestURL, options: .atomic)
+            }
+            await progress("Ready from this Mac's saved copy")
             return manifestURL
         }
         let staging = cache.appendingPathComponent(".download-\(UUID().uuidString)")
@@ -227,10 +247,26 @@ actor SharedLibrary {
         var receipt: [[String: Any]] = []
         for (index, download) in downloads.enumerated() {
             try Task.checkCancellation()
+            // A repair reuses intact files; our own contribution also needs no download.
+            let candidates = [target, localCandidate].compactMap { $0 }
+            if let existing = candidates.first(where: { root in
+                let path = root.appendingPathComponent(download.file)
+                guard let expected = download.expectedHash, download.expectedBytes != nil else { return false }
+                let claim = MediaDownload(file: download.file, url: download.url, expectedHash: expected, expectedBytes: download.expectedBytes)
+                return (try? Self.validate(claim, at: path)) != nil
+            }) {
+                let path = existing.appendingPathComponent(download.file)
+                receipt.append(try Self.validate(download, at: path))
+                try FileManager.default.copyItem(at: path, to: staging.appendingPathComponent(download.file))
+                continue
+            }
             await progress("Downloading \(index + 1) of 7: \(download.file)")
             let temporary: URL
             let response: URLResponse
-            do { (temporary, response) = try await network.download(from: download.url) }
+            do {
+                if let mediaDownloader { (temporary, response) = try await mediaDownloader(download.url) }
+                else { (temporary, response) = try await network.download(from: download.url) }
+            }
             catch {
                 try Task.checkCancellation()
                 throw ProbeError.invalid("Could not download \(download.file). Select the track to retry.")
@@ -251,8 +287,11 @@ actor SharedLibrary {
             .write(to: staging.appendingPathComponent("download-receipt.json"))
         _ = try Package(staging.appendingPathComponent("manifest.json"))
         try FileManager.default.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
-        if FileManager.default.fileExists(atPath: target.path) { try FileManager.default.removeItem(at: target) }
-        try FileManager.default.moveItem(at: staging, to: target)
+        if FileManager.default.fileExists(atPath: target.path) {
+            _ = try FileManager.default.replaceItemAt(target, withItemAt: staging)
+        } else {
+            try FileManager.default.moveItem(at: staging, to: target)
+        }
         await progress("Ready for native playback")
         return manifestURL
     }

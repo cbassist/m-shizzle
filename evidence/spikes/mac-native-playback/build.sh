@@ -9,6 +9,7 @@ swiftc -O -parse-as-library \
   "$repo_dir/evidence/spikes/mac-native-playback/AudioOutputs.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/VideoPresentation.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/SharedLibrary.swift" \
+  "$repo_dir/evidence/spikes/mac-native-playback/Publication.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/LibraryPopover.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/RemoteMixer.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/NativeDesign.swift" \
@@ -18,6 +19,7 @@ swiftc -O -parse-as-library \
   "$repo_dir/evidence/spikes/mac-native-playback/SourceImport.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/NativePlayerApp.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/PlayerChecks.swift" \
+  "$repo_dir/evidence/spikes/mac-native-playback/LibraryChecks.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/NativeUIChecks.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/NativePlayback.swift" \
   -o "$app_dir/Contents/MacOS/NativePlayback"

@@ -285,6 +285,9 @@ struct Main {
                 let path = try await SharedLibrary().package(trackID: CommandLine.arguments[2]) { print($0) }
                 print(path.path)
             } catch { print("FAIL: shared library download: \(error)"); exit(1) }
+        } else if CommandLine.arguments.count == 2, CommandLine.arguments[1] == "--library-checks" {
+            do { try await libraryChecks(); try await publicationChecks() }
+            catch { print("FAIL: library checks: \(error)"); exit(1) }
         } else if CommandLine.arguments.count == 3, CommandLine.arguments[1] == "--ui-checks" {
             do { try await nativeUIChecks(URL(fileURLWithPath: CommandLine.arguments[2])) }
             catch { print("FAIL: \(error)"); exit(1) }

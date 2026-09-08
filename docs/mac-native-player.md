@@ -63,12 +63,19 @@ local environments in `evidence/spikes/mac-stem-separation/.venv` and
 `sh ingest/start.sh` for YouTube acquisition. It does not install dependencies
 or require cloud credentials. It is not yet a standalone distributable app.
 
-**Shared-library publication remains incomplete.** The production API has no
-completed-package registration operation ([issue #45](../issues/BUG-001-completed-media-import-registration.md)).
-The UI reports local readiness separately from shared publication. Imports do
-not upload source media for a second cloud separation, mutate a catalog, or
-claim to be available on the website. The resulting `delivery/` package is
-retained for the future validated import/finalization path (C1–C7).
+**Shared-library contribution is implemented behind server rollout.** New
+imports automatically publish their completed delivery package when the API and
+worker have `SHIZZLE_COMPLETED_IMPORTS_ENABLED=true`. Local readiness stays
+separate from upload/publication status. The Mac retains results and retries
+publication without processing them again. Historical imports require selecting
+**Publish finished result** explicitly. Publication continues while the app is
+open and resumes after relaunch; Library sign-in supplies its existing token.
+
+Selected shared-library songs are saved permanently on this Mac. Browsing never
+downloads the whole library. Metadata-only changes update the local manifest
+without fetching unchanged media; corrupt/missing files alone are downloaded
+again. There is no automatic cache eviction. See [Shared library](shared-library.md)
+for the data-flow diagrams, physical storage, API, rollout and recovery details.
 
 ## iPad remote
 

@@ -81,7 +81,7 @@ def run(directory):
                 subprocess.run([str(split_python), str(ROOT / "evidence/spikes/mac-stem-separation/prove.py"), str(source), str(directory / "lossless"), "--device", "mps"], check=True, stdout=log, stderr=log)
                 write_state(directory, stage="verifying", message="Verifying stems and preparing native / web media")
                 subprocess.run([str(library_python), str(Path(__file__).resolve()), "--convert", str(directory)], check=True, stdout=log, stderr=log)
-            write_state(directory, stage="local_ready", message="Ready on this Mac · shared-library publication unavailable", manifest=str(directory / "delivery/manifest.json"), publication="pending_server_support")
+            write_state(directory, stage="local_ready", message="Ready on this Mac · shared publication pending", manifest=str(directory / "delivery/manifest.json"), publication="pending")
         except ValueError as error:
             write_state(directory, stage="failed", message=str(error))
         except Exception:
