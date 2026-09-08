@@ -11,8 +11,12 @@ swiftc -O -parse-as-library \
   "$repo_dir/evidence/spikes/mac-native-playback/SharedLibrary.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/LibraryPopover.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/RemoteMixer.swift" \
+  "$repo_dir/evidence/spikes/mac-native-playback/NativeDesign.swift" \
+  "$repo_dir/evidence/spikes/mac-native-playback/NativeKeyboard.swift" \
+  "$repo_dir/evidence/spikes/mac-native-playback/WorkflowDashboard.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/NativePlayerApp.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/PlayerChecks.swift" \
+  "$repo_dir/evidence/spikes/mac-native-playback/NativeUIChecks.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/NativePlayback.swift" \
   -o "$app_dir/Contents/MacOS/NativePlayback"
 cat > "$app_dir/Contents/Info.plist" <<'PLIST'

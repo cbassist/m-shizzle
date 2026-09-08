@@ -1,13 +1,17 @@
-# Native Mac playback sanity check
+# Native Mac player
+
+The current interface, keyboard controls and acceptance commands are documented
+in [the native player guide](../../../docs/mac-native-player.md). The original
+bundle name is retained for cache/output preference continuity.
 
 This is a working AppKit/AVKit prototype for the Mac player. It uses the
 existing website's shared library and remote mixer relay. It reads a downloaded **published** generation: manifest,
 silent video MP4, and all six M4A stems. `AVMutableComposition` places the seven
-tracks at time zero. `AVAudioMix` applies each manifest trim and user fader;
+tracks at time zero. `AVAudioMix` applies each manifest trim, fixed -3 dB playback headroom and user fader;
 one `AVPlayer` supplies the common playback/seek timeline. No media is exported
 or transcoded by this player. There are no third-party dependencies.
 
-The window provides a library flyout, video, play/pause, seeking, six level controls, mute/solo,
+The window provides a library page, video, play/pause, seeking, six level controls, mute/solo,
 mix reset, master volume, and a **Sound output** menu. It starts paused with master volume at 35%. Faders attenuate
 from the published default, so reset does not discard the manifest trim.
 
@@ -66,8 +70,8 @@ needed for remote control, while a loaded track continues locally if it drops.
 
 ## Sound output
 
-Choose **Harbinger Mixer**, another connected output, or **System default** in
-the menu beneath the transport buttons. The explicit device choice is saved
+Choose **Harbinger Mixer**, another connected output, or **System default** on
+the Devices page. The explicit device choice is saved
 by its persistent Core Audio UID and restored when the app opens again.
 System default follows the Mac's current output; choosing a named device
 routes this player's full stereo mix to that device. It does not change the

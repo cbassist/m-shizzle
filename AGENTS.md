@@ -55,3 +55,13 @@ Portable lessons and fleet coordination live in the
 hard-won history behind this repo's deploy pipeline. Reusable skills come
 from the Capability Library (`D:\Projects\Capability-library`, installed
 per-project into `.agents/skills/`).
+
+## Credentials through Latchkey
+
+Ordinary `aws` commands now work directly on this Mac through its default renewable AWS profile; no wrapper, key copy, or profile flag is required for AWS alone. 
+
+For AWS/RunPod work, use `/Users/seabass/.local/bin/latchkey project shizzle -- command`. Example: `/Users/seabass/.local/bin/latchkey project shizzle -- aws sts get-caller-identity`. This was verified from this Mac against the production AWS identity, the Shizzle S3 bucket, and the live RunPod endpoint. A new empty S3 bucket was created and deleted successfully.
+
+Normal AWS CLI/SDK usage receives automatically renewed temporary sessions. For existing Shizzle code that explicitly requires AWS key environment variables, use `latchkey project --legacy-aws shizzle -- command`. It receives the verified production key plus RunPod and CloudFront bindings; restart a legacy process after source-key rotation. Do not copy credentials into `.env`, source, chat, or Git. Do not run `latchkey aws-credentials` directly: it is a secret-bearing protocol for the SDK.
+
+`latchkey projects` lists enrolled bindings. Project definitions live in Infisical and contain references to namespaced credentials. Use `shizzle-production-services` only when explicitly working with production service credentials; its database hostname is not a local connection. Production deployment, IAM administration, and domain registration permissions are separate from the verified S3/RunPod access.

@@ -11,6 +11,7 @@ func playerChecks(_ manifest: URL) async throws {
     app.session = try await NativeSession(package: Package(manifest))
     app.currentTitle = "Native check"
     let session = app.session!
+    session.player.isMuted = true
     let vocals = session.package.manifest.stems.firstIndex { $0.id == "vocals" }!
     let bass = session.package.manifest.stems.firstIndex { $0.id == "bass" }!
     var count = 0
@@ -37,6 +38,47 @@ func playerChecks(_ manifest: URL) async throws {
     let snapshot = app.mixSnapshot()
     try check(JSONSerialization.isValidJSONObject(snapshot) && (snapshot["gains"] as? [String: Double])?.count == 6, "valid wire snapshot")
     try check(!app.applyRemote(["type": "state", "master": 1]), "ignore competing player snapshots")
+    func actualMixGain(_ index: Int) -> Float {
+        let parameters = session.mix().inputParameters[index]
+        var start: Float = -1, end: Float = -1
+        guard parameters.getVolumeRamp(for: .zero, startVolume: &start, endVolume: &end, timeRange: nil) else { return -1 }
+        return start
+    }
+    let trim = Float(pow(10, (session.package.manifest.stems[vocals].default_gain_db ?? 0) / 20))
+    try check(abs(actualMixGain(vocals) - trim * NativeSession.fixedMasterHeadroomLinear) < 0.00001, "actual mix applies fixed -3 dB playback headroom with trim")
+    try check(app.applyRemote(["type": "mix", "stem": "vocals", "gainDb": -6.0]), "reapply remote fader for mix gain check")
+    try check(abs(actualMixGain(vocals) - trim * NativeSession.fixedMasterHeadroomLinear * 0.5011872) < 0.00001, "actual mix preserves remote fader semantics")
+    try check(app.applyRemote(["type": "mute", "stem": "vocals", "on": true]), "reapply remote mute for effective gain check")
+    try check(actualMixGain(vocals) == 0, "remote mute silences actual mix gain")
+    app.resetMix()
+    try check(abs(actualMixGain(vocals) - trim * NativeSession.fixedMasterHeadroomLinear) < 0.00001, "reset restores trim plus fixed headroom")
+    _ = await session.seek(0)
+    session.play()
+    try await Task.sleep(for: .milliseconds(500))
+    try check(session.player.currentTime().seconds > 0.1, "normal play starts after readiness")
+    session.pause()
+    _ = await session.seek(session.package.manifest.duration - 0.3)
+    session.play()
+    session.pause()
+    try await Task.sleep(for: .milliseconds(500))
+    try check(session.player.rate == 0, "pause cancels pending end replay")
+    var ended = false
+    let endObserver = NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: session.item, queue: .main) { _ in ended = true }
+    defer { NotificationCenter.default.removeObserver(endObserver) }
+    session.play()
+    var endClock = session.player.currentTime().seconds
+    let endDeadline = ProcessInfo.processInfo.systemUptime + 3
+    while !ended && ProcessInfo.processInfo.systemUptime < endDeadline {
+        try await Task.sleep(for: .milliseconds(100)); endClock = session.player.currentTime().seconds
+    }
+    session.play()
+    var replayClock = session.player.currentTime().seconds
+    let replayDeadline = ProcessInfo.processInfo.systemUptime + 3
+    while replayClock >= 0.5 && ProcessInfo.processInfo.systemUptime < replayDeadline {
+        try await Task.sleep(for: .milliseconds(100)); replayClock = session.player.currentTime().seconds
+    }
+    try check(ended && replayClock < 0.8 && replayClock > 0 && endClock > session.package.manifest.duration - 0.3, "play rewinds after natural end (ended=\(ended), end=\(endClock), replay=\(replayClock))")
+    session.pause()
 
     let directory = FileManager.default.temporaryDirectory.appendingPathComponent("shizzle-check-\(UUID().uuidString)")
     try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)

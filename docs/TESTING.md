@@ -216,3 +216,25 @@ Retained references:
 
 For symptom-specific investigation, use
 [playback-troubleshooting.md](playback-troubleshooting.md).
+
+## Native Mac player
+
+The [native player guide](mac-native-player.md) covers building, pages,
+keyboard controls, shared-library caching and retained limitations.
+
+```sh
+bash evidence/spikes/mac-native-playback/build.sh
+'output/mac-native-playback/Shizzle Native Check.app/Contents/MacOS/NativePlayback' \
+  --checks '/path/to/the/selected/manifest.json'
+'output/mac-native-playback/Shizzle Native Check.app/Contents/MacOS/NativePlayback' \
+  --ui-checks '/path/to/the/selected/manifest.json'
+```
+
+`--checks` verifies mixer/protocol/integrity contracts, actual AVAudioMix
+parameter gains and bounded near-end replay. `--ui-checks` collects independent
+keyboard/responder, loading-guard and stale-catalog results in a hidden window;
+it sends no keys to macOS and makes no network requests. Both are muted.
+These commands supplement the prescribed live checklist above; they do not
+replace the entire natural playthrough, playing drags, physical listening,
+output/display checks, or production website evidence. Retain original media
+hashes and inspect actual rendered output after changing playback gains.

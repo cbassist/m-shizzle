@@ -55,6 +55,8 @@ struct Package {
 
 @MainActor
 final class NativeSession {
+    static let fixedMasterHeadroomDb: Double = -3
+    static let fixedMasterHeadroomLinear = Float(pow(10, fixedMasterHeadroomDb / 20))
     let package: Package
     let composition = AVMutableComposition()
     var audioTracks: [AVMutableCompositionTrack] = []
@@ -63,6 +65,8 @@ final class NativeSession {
     var solos = Array(repeating: false, count: 6)
     let player = AVPlayer()
     var item: AVPlayerItem!
+    private var transportGeneration = 0
+    private var pendingPlay: Task<Void, Never>?
 
     init(package: Package) async throws {
         self.package = package
@@ -96,16 +100,47 @@ final class NativeSession {
             let parameters = AVMutableAudioMixInputParameters(track: track)
             let trim = Float(pow(10, (package.manifest.stems[index].default_gain_db ?? 0) / 20))
             let audible = !muted[index] && (!solos.contains(true) || solos[index])
-            parameters.setVolume(audible ? trim * faders[index] : 0, at: .zero)
+            parameters.setVolume(audible ? trim * Self.fixedMasterHeadroomLinear * faders[index] : 0, at: .zero)
             return parameters
         }
         return mix
     }
 
     func updateMix() { item?.audioMix = mix() }
+    func play() {
+        pendingPlay?.cancel(); transportGeneration += 1
+        let generation = transportGeneration
+        pendingPlay = Task { @MainActor [weak self] in
+            guard let self else { return }
+            let readyDeadline = ProcessInfo.processInfo.systemUptime + 15
+            while self.item.status == .unknown && ProcessInfo.processInfo.systemUptime < readyDeadline {
+                guard !Task.isCancelled, self.transportGeneration == generation else { return }
+                try? await Task.sleep(for: .milliseconds(100))
+            }
+            guard self.item.status == .readyToPlay else { return }
+            let duration = self.package.manifest.duration
+            if self.player.currentTime().seconds >= duration - 0.05 {
+                guard await self.seekInternal(0, generation: generation) else { return }
+            }
+            guard !Task.isCancelled, self.transportGeneration == generation,
+                  self.item.status == .readyToPlay else { return }
+            self.player.play()
+            self.pendingPlay = nil
+        }
+    }
+    func pause() {
+        pendingPlay?.cancel(); pendingPlay = nil; transportGeneration += 1; player.pause()
+    }
+    func togglePlayPause() { pendingPlay != nil || player.rate != 0 ? pause() : play() }
     func seek(_ seconds: Double) async -> Bool {
         let target = CMTime(seconds: max(0, min(seconds, package.manifest.duration)), preferredTimescale: 44100)
+        pendingPlay?.cancel(); pendingPlay = nil; transportGeneration += 1
         return await player.seek(to: target, toleranceBefore: .zero, toleranceAfter: .zero)
+    }
+    private func seekInternal(_ seconds: Double, generation: Int) async -> Bool {
+        let target = CMTime(seconds: max(0, min(seconds, package.manifest.duration)), preferredTimescale: 44100)
+        let result = await player.seek(to: target, toleranceBefore: .zero, toleranceAfter: .zero)
+        return result && transportGeneration == generation
     }
 }
 
@@ -250,6 +285,9 @@ struct Main {
                 let path = try await SharedLibrary().package(trackID: CommandLine.arguments[2]) { print($0) }
                 print(path.path)
             } catch { print("FAIL: shared library download: \(error)"); exit(1) }
+        } else if CommandLine.arguments.count == 3, CommandLine.arguments[1] == "--ui-checks" {
+            do { try await nativeUIChecks(URL(fileURLWithPath: CommandLine.arguments[2])) }
+            catch { print("FAIL: \(error)"); exit(1) }
         } else if CommandLine.arguments.count == 3, CommandLine.arguments[1] == "--checks" {
             do { try await playerChecks(URL(fileURLWithPath: CommandLine.arguments[2])) }
             catch { print("FAIL: \(error)"); exit(1) }

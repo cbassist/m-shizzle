@@ -11,6 +11,57 @@ struct LibraryTrack: Codable {
 struct LibraryPage: Decodable { let tracks: [LibraryTrack] }
 enum LibraryError: Error { case signInRequired }
 
+struct PipelineJob: Decodable {
+    let jobId: String
+    let status: String
+    let sourceType: String
+    let title: String?
+    let artist: String
+    let attempt: Int
+    let error: String?
+    let errorCode: String?
+    let message: String?
+    let stageTimings: [String: PipelineJSONValue]?
+    let workerPhase: String?
+    let workerHeartbeatAt: String?
+    let trackId: String?
+    let createdAt: String?
+    let updatedAt: String?
+}
+
+struct PipelineJobPage: Decodable {
+    let jobs: [PipelineJob]
+    let total: Int
+    let limit: Int
+    let offset: Int
+}
+
+enum PipelineJSONValue: Codable, CustomStringConvertible {
+    case string(String), number(Double), bool(Bool), object([String: PipelineJSONValue]), array([PipelineJSONValue]), null
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        if container.decodeNil() { self = .null }
+        else if let value = try? container.decode(String.self) { self = .string(value) }
+        else if let value = try? container.decode(Bool.self) { self = .bool(value) }
+        else if let value = try? container.decode(Double.self) { self = .number(value) }
+        else if let value = try? container.decode([String: PipelineJSONValue].self) { self = .object(value) }
+        else { self = .array(try container.decode([PipelineJSONValue].self)) }
+    }
+
+    var description: String {
+        switch self { case .string(let value): return value; case .number(let value): return String(value); case .bool(let value): return String(value); case .object(let value): return value.map { "\($0)=\($1)" }.sorted().joined(separator: ", "); case .array(let value): return value.map(\.description).joined(separator: ", "); case .null: return "null" }
+    }
+}
+
+struct PipelineEvent: Decodable {
+    let event: String
+    let detail: [String: PipelineJSONValue]?
+    let createdAt: String
+}
+
+struct PipelineEventPage: Decodable { let events: [PipelineEvent] }
+
 struct MediaDownload {
     let file: String
     let url: URL
@@ -33,8 +84,10 @@ actor SharedLibrary {
             .appendingPathComponent("Shizzle/player/tracks", isDirectory: true)
     }
 
-    private func api(_ path: String, body: Data? = nil) async throws -> Data {
-        var request = URLRequest(url: Self.origin.appendingPathComponent(path))
+    private func api(_ path: String, body: Data? = nil, queryItems: [URLQueryItem] = []) async throws -> Data {
+        var components = URLComponents(url: Self.origin.appendingPathComponent(path), resolvingAgainstBaseURL: false)!
+        components.queryItems = queryItems.isEmpty ? nil : queryItems
+        var request = URLRequest(url: components.url!)
         if let token { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
         if let body {
             request.httpMethod = "POST"
@@ -65,6 +118,22 @@ actor SharedLibrary {
 
     func tracks() async throws -> [LibraryTrack] {
         try JSONDecoder().decode(LibraryPage.self, from: await api("api/library")).tracks
+    }
+
+    /// Read-only pipeline history. The native dashboard never submits jobs.
+    func jobs(limit: Int = 50, offset: Int = 0) async throws -> PipelineJobPage {
+        let boundedLimit = min(max(limit, 1), 200)
+        let boundedOffset = max(offset, 0)
+        let query = [URLQueryItem(name: "limit", value: String(boundedLimit)), URLQueryItem(name: "offset", value: String(boundedOffset))]
+        return try JSONDecoder().decode(PipelineJobPage.self, from: await api("api/jobs", queryItems: query))
+    }
+
+    /// Read-only append-only event history for a selected job.
+    func jobEvents(jobID: String) async throws -> [PipelineEvent] {
+        // JobResponse emits UUID.hex; the API accepts both hex and dashed UUIDs.
+        let isHex = jobID.count == 32 && jobID.utf8.allSatisfy { (48...57).contains($0) || (65...70).contains($0) || (97...102).contains($0) }
+        guard isHex || UUID(uuidString: jobID) != nil else { throw ProbeError.invalid("Invalid job ID") }
+        return try JSONDecoder().decode(PipelineEventPage.self, from: await api("api/jobs/\(jobID)/events")).events
     }
 
     func remoteSocket() -> URLSessionWebSocketTask {
