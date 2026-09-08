@@ -6,6 +6,7 @@ import AppKit
 final class WorkflowDashboardViewController: NSViewController, NSTableViewDataSource, NSTableViewDelegate {
     let library: SharedLibrary
     var onSignInRequired: (() -> Void)?
+    var onLocalImports: (() -> Void)?
     private var timer: Timer?
     private var refreshTask: Task<Void, Never>?
     private var eventsTask: Task<Void, Never>?
@@ -31,7 +32,8 @@ final class WorkflowDashboardViewController: NSViewController, NSTableViewDataSo
         view = NSView()
         let refresh = NSButton(title: "Refresh", target: self, action: #selector(manualRefresh)); StudioStyle.decorate(refresh, symbol: "arrow.clockwise")
         signInButton.target = self; signInButton.action = #selector(signIn); signInButton.isHidden = true; StudioStyle.decorate(signInButton)
-        let header = StudioStyle.stack([StudioStyle.label("From source to stage.", size: 22, weight: .semibold), NSView(), status, signInButton, refresh])
+        let local = NSButton(title: "Local imports", target: self, action: #selector(openLocalImports)); StudioStyle.decorate(local, symbol: "desktopcomputer")
+        let header = StudioStyle.stack([StudioStyle.label("Shared pipeline", size: 22, weight: .semibold), NSView(), status, signInButton, local, refresh])
         let summary = StudioStyle.stack([], spacing: 12); summary.distribution = .fillEqually
         for (index, title) in ["IN PROGRESS", "PUBLISHED", "NEEDS ATTENTION"].enumerated() {
             let card = StudioStyle.stack([metrics[index], StudioStyle.label(title, size: 10, weight: .medium, color: StudioStyle.muted)], vertical: true, spacing: 7)
@@ -76,6 +78,7 @@ final class WorkflowDashboardViewController: NSViewController, NSTableViewDataSo
         timer?.invalidate(); timer = nil
         refreshTask?.cancel(); refreshTask = nil; eventsTask?.cancel(); eventsTask = nil
     }
+    @objc private func openLocalImports() { onLocalImports?() }
     @objc private func manualRefresh() { refresh() }
     @objc private func signIn() { onSignInRequired?() }
     private func refresh() {

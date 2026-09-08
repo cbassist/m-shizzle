@@ -40,7 +40,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     let playButton = NSButton(title: "Play", target: nil, action: nil)
     let cacheLabel = StudioStyle.label("Shared catalog · local playback", size: 11, color: StudioStyle.muted)
     let deviceSummary = StudioStyle.label("Output not selected", size: 11, color: StudioStyle.muted)
-    let devicesPage = NSStackView()
+    let devicesPage = StageStackView()
     var navigation: [StudioNavigationButton] = []
     var pages: [NSView] = []
     var dashboard: WorkflowDashboardViewController!
@@ -48,6 +48,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     var selectedPage = 0
     var loadRevision = 0
     var loadingPackage = false
+    let stage = StageView()
+    let stageHeader = NSView()
+    var stageTransport: NSView!
+    let drawerHost = NSView()
+    let mixerPage = StageStackView()
+    let welcome = NSStackView()
+    var drawer = "none"
+    var drawerPinned = false
+    var keyboardControlsActive = false
+    var hideControlsTask: Task<Void, Never>?
+    var closeDrawerTask: Task<Void, Never>?
+    var sourceImport: SourceImportController!
+
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.appearance = NSAppearance(named: .darkAqua)
@@ -60,7 +73,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window.backgroundColor = StudioStyle.background
         window.isReleasedWhenClosed = false
         window.delegate = self
-        window.minSize = NSSize(width: 1000, height: 760)
+        window.minSize = NSSize(width: 960, height: 700)
+        window.acceptsMouseMovedEvents = true
+        window.collectionBehavior.insert(.fullScreenPrimary)
         libraryPopover = LibraryPopover(library: library)
         libraryPopover.onSelect = { [weak self] track in self?.load(track) }
         libraryPopover.onSignIn = { [weak self] in
@@ -68,12 +83,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             if self?.selectedPage == 2 { self?.dashboard.start() }
         }
         dashboard = WorkflowDashboardViewController(library: library)
+        dashboard.onLocalImports = { [weak self] in self?.addSource() }
         dashboard.onSignInRequired = { [weak self] in self?.showPage(1); self?.libraryPopover.requestSignIn() }
         video.controlsStyle = .none
         video.showsFullScreenToggleButton = false
         video.videoGravity = .resizeAspect
         presentation = VideoPresentation(video: video, preview: preview)
         presentation.onExit = { [weak self] in self?.bringVideoBack() }
+        sourceImport = SourceImportController()
+        sourceImport.onReady = { [weak self] path in
+            guard let self else { return }; self.loadTask?.cancel()
+            self.loadTask = Task { do { try await self.openPackage(path) } catch { self.status.stringValue = "Could not load the local import." } }
+        }
         buildStudio()
         remote = RemoteMixer(library: library)
         remote.snapshot = { [weak self] in self?.mixSnapshot() ?? [:] }
@@ -110,71 +131,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
     }
 
-    func buildStudio() {
-        let content = window.contentView!
-        let sidebar = NSView()
-        StudioStyle.surface(sidebar, color: StudioStyle.sidebar, radius: 0)
-        sidebar.translatesAutoresizingMaskIntoConstraints = false
-        content.addSubview(sidebar)
-        let main = NSView()
-        main.translatesAutoresizingMaskIntoConstraints = false
-        content.addSubview(main)
-        NSLayoutConstraint.activate([
-            sidebar.leadingAnchor.constraint(equalTo: content.leadingAnchor), sidebar.topAnchor.constraint(equalTo: content.topAnchor),
-            sidebar.bottomAnchor.constraint(equalTo: content.bottomAnchor), sidebar.widthAnchor.constraint(equalToConstant: 186),
-            main.leadingAnchor.constraint(equalTo: sidebar.trailingAnchor), main.trailingAnchor.constraint(equalTo: content.trailingAnchor),
-            main.topAnchor.constraint(equalTo: content.topAnchor, constant: 30), main.bottomAnchor.constraint(equalTo: content.bottomAnchor)])
-        let brand = StudioStyle.stack([StudioStyle.icon("waveform", size: 24), StudioStyle.label("shizzle", size: 27, weight: .heavy)], spacing: 9)
-        let menu = StudioStyle.stack([brand, StudioStyle.label("YOUR MUSIC. YOUR MIX.", size: 9, weight: .semibold, color: StudioStyle.muted)], vertical: true, spacing: 8)
-        menu.translatesAutoresizingMaskIntoConstraints = false
-        sidebar.addSubview(menu)
-        NSLayoutConstraint.activate([menu.topAnchor.constraint(equalTo: sidebar.topAnchor, constant: 60),
-            menu.leadingAnchor.constraint(equalTo: sidebar.leadingAnchor, constant: 18), menu.trailingAnchor.constraint(equalTo: sidebar.trailingAnchor, constant: -14)])
-        let spacer = NSView(); spacer.heightAnchor.constraint(equalToConstant: 22).isActive = true; menu.addArrangedSubview(spacer)
-        for (index, item) in [("Now playing", "play.square"), ("Library", "music.note.list"), ("Workflow", "point.3.connected.trianglepath.dotted"), ("Devices", "hifispeaker")].enumerated() {
-            let nav = StudioNavigationButton(title: item.0, target: self, action: #selector(navigate))
-            nav.image = NSImage(systemSymbolName: item.1, accessibilityDescription: nil)
-            nav.tag = index
-            nav.isBordered = false
-            nav.setAccessibilityLabel(item.0)
-            nav.heightAnchor.constraint(equalToConstant: 42).isActive = true
-            menu.addArrangedSubview(nav)
-            StudioStyle.fillWidth(nav, in: menu)
-            navigation.append(nav)
-        }
-        let remoteButton = button("Web remote", #selector(openRemote))
-        StudioStyle.decorate(remoteButton, symbol: "arrow.up.right")
-        let shortcuts = button("Keyboard shortcuts", #selector(showShortcuts))
-        StudioStyle.decorate(shortcuts, symbol: "keyboard")
-        let footer = StudioStyle.stack([shortcuts, StudioStyle.label("CONNECTED TO", size: 9, weight: .semibold, color: StudioStyle.muted),
-            StudioStyle.label("shizzle.systems", size: 12, weight: .medium), remoteButton], vertical: true, spacing: 9)
-        footer.translatesAutoresizingMaskIntoConstraints = false
-        sidebar.addSubview(footer)
-        NSLayoutConstraint.activate([footer.leadingAnchor.constraint(equalTo: sidebar.leadingAnchor, constant: 20),
-            footer.bottomAnchor.constraint(equalTo: sidebar.bottomAnchor, constant: -24)])
-        let header = StudioStyle.stack([pageTitle, NSView(), cacheLabel], spacing: 16)
-        header.translatesAutoresizingMaskIntoConstraints = false
-        main.addSubview(header)
-        NSLayoutConstraint.activate([header.leadingAnchor.constraint(equalTo: main.leadingAnchor, constant: 26),
-            header.trailingAnchor.constraint(equalTo: main.trailingAnchor, constant: -26), header.topAnchor.constraint(equalTo: main.topAnchor, constant: 15),
-            header.heightAnchor.constraint(equalToConstant: 50)])
-        let transport = buildTransport()
-        transport.translatesAutoresizingMaskIntoConstraints = false
-        main.addSubview(transport)
-        NSLayoutConstraint.activate([transport.leadingAnchor.constraint(equalTo: main.leadingAnchor), transport.trailingAnchor.constraint(equalTo: main.trailingAnchor),
-            transport.bottomAnchor.constraint(equalTo: main.bottomAnchor), transport.heightAnchor.constraint(equalToConstant: 114)])
-        pageHost.translatesAutoresizingMaskIntoConstraints = false
-        main.addSubview(pageHost)
-        NSLayoutConstraint.activate([pageHost.leadingAnchor.constraint(equalTo: main.leadingAnchor), pageHost.trailingAnchor.constraint(equalTo: main.trailingAnchor),
-            pageHost.topAnchor.constraint(equalTo: header.bottomAnchor, constant: 6), pageHost.bottomAnchor.constraint(equalTo: transport.topAnchor)])
-        buildControls()
-        let now = scrollPage(root)
-        let devices = scrollPage(devicesPage)
-        pages = [now, libraryPopover.view, dashboard.view, devices]
-        for page in pages { StudioStyle.pin(page, to: pageHost) }
-        showPage(0)
-    }
-
     func scrollPage(_ document: NSStackView) -> NSScrollView {
         let scroll = NSScrollView()
         scroll.drawsBackground = false
@@ -188,16 +144,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             document.widthAnchor.constraint(equalTo: scroll.contentView.widthAnchor)])
         return scroll
     }
-    @objc func navigate(_ sender: NSButton) { showPage(sender.tag) }
-    func showPage(_ index: Int) {
-        guard pages.indices.contains(index) else { return }
-        selectedPage = index
-        for (i, page) in pages.enumerated() { page.isHidden = i != index; navigation[i].selected = i == index }
-        pageTitle.stringValue = ["Now playing", "Library", "Workflow", "Devices"][index]
-        if index == 1 { libraryPopover.refresh() }
-        if index == 2 { dashboard.start() } else { dashboard.stop() }
-    }
-    @objc func openRemote() { NSWorkspace.shared.open(URL(string: "https://shizzle.systems/remote")!) }
+    @objc func openRemote() { showRemoteGuide() }
     @objc func openInbox() { NSWorkspace.shared.open(URL(string: "http://127.0.0.1:8766/")!) }
 
     func button(_ title: String, _ selector: Selector, tag: Int = 0) -> NSButton {
@@ -273,25 +220,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     func buildControls() {
-        root.orientation = .vertical; root.alignment = .leading; root.spacing = 16
-        root.edgeInsets = NSEdgeInsets(top: 12, left: 26, bottom: 24, right: 26)
-        let heading = StudioStyle.stack([StudioStyle.stack([playbackBadge, songTitle, artistLabel], vertical: true, spacing: 7), NSView(), videoButton], spacing: 16)
-        songTitle.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-        videoButton.title = "Present video"
-        videoButton.target = self; videoButton.action = #selector(toggleVideoWindow)
-        StudioStyle.decorate(videoButton, symbol: "arrow.up.left.and.arrow.down.right")
-        root.addArrangedSubview(heading); StudioStyle.fillWidth(heading, in: root)
-        StudioStyle.surface(preview, color: .black)
-        preview.heightAnchor.constraint(equalToConstant: 210).isActive = true
-        root.addArrangedSubview(preview); StudioStyle.fillWidth(preview, in: root)
-        let reset = button("Reset mix", #selector(resetMix)); StudioStyle.decorate(reset, symbol: "arrow.counterclockwise")
-        let mixerHeading = StudioStyle.stack([StudioStyle.label("Make it your mix", size: 17, weight: .semibold), NSView(), reset])
-        root.addArrangedSubview(mixerHeading); StudioStyle.fillWidth(mixerHeading, in: root)
-        stemRows.orientation = .horizontal; stemRows.alignment = .top; stemRows.spacing = 10; stemRows.distribution = .fillEqually
-        root.addArrangedSubview(stemRows); StudioStyle.fillWidth(stemRows, in: root)
-        status.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-        root.addArrangedSubview(status); StudioStyle.fillWidth(status, in: root)
-
         devicesPage.orientation = .vertical; devicesPage.alignment = .leading; devicesPage.spacing = 20
         devicesPage.edgeInsets = NSEdgeInsets(top: 12, left: 26, bottom: 24, right: 26)
         devicesPage.addArrangedSubview(StudioStyle.label("Set the room up your way.", size: 24, weight: .semibold))
@@ -321,25 +249,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
     func buildStemControls(_ session: NativeSession) {
         for view in stemRows.arrangedSubviews { stemRows.removeArrangedSubview(view); view.removeFromSuperview() }
-        let symbols = ["vocals": "mic.fill", "drums": "circle.grid.cross.fill", "bass": "waveform.path", "guitar": "guitars.fill", "piano": "pianokeys", "shizzle": "sparkles"]
         let colors: [NSColor] = [StudioStyle.accent, .systemOrange, .systemBlue, .systemPink, .systemPurple, .systemYellow]
         for (index, stem) in session.package.manifest.stems.enumerated() {
             let label = StudioStyle.label("\(index + 1)  \(stem.name)", size: 12, weight: .semibold)
             let slider = StudioStemSlider(value: 1, minValue: 0, maxValue: 1, target: self, action: #selector(changeGain))
             slider.onFocus = { [weak self] in self?.highlightStem(index) }
-            slider.tag = index; slider.isVertical = true; slider.trackFillColor = colors[index]
+            slider.tag = index; slider.isVertical = false; slider.trackFillColor = colors[index]
             slider.setAccessibilityLabel("\(stem.name) level")
-            slider.heightAnchor.constraint(equalToConstant: 76).isActive = true
+            slider.widthAnchor.constraint(greaterThanOrEqualToConstant: 95).isActive = true
             let mute = button("M", #selector(muteStem), tag: index); mute.setButtonType(.toggle); mute.setAccessibilityLabel("Mute \(stem.name)")
             let solo = button("S", #selector(soloStem), tag: index); solo.setButtonType(.toggle); solo.setAccessibilityLabel("Solo \(stem.name)")
             for button in [mute, solo] { button.bezelStyle = .rounded; button.controlSize = .small; button.widthAnchor.constraint(equalToConstant: 30).isActive = true }
             let buttons = StudioStyle.stack([mute, solo], spacing: 5)
-            let row = StudioStyle.stack([StudioStyle.icon(symbols[stem.id] ?? "waveform", size: 20, color: colors[index]), label, slider, buttons], vertical: true, spacing: 9)
-            row.alignment = .centerX
+            label.widthAnchor.constraint(equalToConstant: 78).isActive = true
+            let row = StudioStyle.stack([label, slider, buttons], spacing: 9)
+            row.alignment = .centerY
             row.edgeInsets = NSEdgeInsets(top: 16, left: 8, bottom: 14, right: 8)
             row.identifier = NSUserInterfaceItemIdentifier("stem-\(index)")
             StudioStyle.surface(row)
             stemRows.addArrangedSubview(row)
+            StudioStyle.fillWidth(row, in: stemRows)
         }
         syncMixControls()
         connectStemKeyViews()
@@ -389,10 +318,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         next.player.audioOutputDeviceUniqueID = outputUID
         heldMute = nil
         session = next
+        welcome.isHidden = true
         currentTitle = title ?? next.package.manifest.title
         video.player = next.player
         let artist = artist ?? next.package.manifest.artist
-        status.stringValue = [artist, currentTitle ?? ""].filter { !$0.isEmpty }.joined(separator: " — ") + " · Native playback"
+        status.stringValue = ""
         songTitle.stringValue = currentTitle ?? "Untitled"
         artistLabel.stringValue = artist.isEmpty ? "Six stems · native playback" : artist
         cacheLabel.stringValue = path.path.contains("/proofs/") ? "Local package" : "On this Mac · ready to play"
@@ -415,6 +345,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             return
         }
         let playing = session.player.rate != 0
+        if !playing { setChromeVisible(true) }
         playButton.title = playing ? "Pause" : "Play"
         playButton.attributedTitle = NSAttributedString(string: playButton.title, attributes: [.foregroundColor: StudioStyle.background, .font: NSFont.systemFont(ofSize: 12, weight: .bold)])
         playButton.image = NSImage(systemSymbolName: playing ? "pause.fill" : "play.fill", accessibilityDescription: nil)
@@ -562,6 +493,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         refreshOutputs()
         guard outputReady else { return }
         session.togglePlayPause()
+        revealControls()
     }
     @objc func refreshOutputs() {
         do {
@@ -655,6 +587,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
     func applicationWillTerminate(_ notification: Notification) {
         loadTask?.cancel()
+        hideControlsTask?.cancel(); closeDrawerTask?.cancel()
         if let keyMonitor { NSEvent.removeMonitor(keyMonitor) }
         dashboard?.stop()
         remote.stop()

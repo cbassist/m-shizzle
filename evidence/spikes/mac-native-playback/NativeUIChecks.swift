@@ -159,6 +159,44 @@ func nativeUIChecks(_ manifest: URL) async throws {
     check(selectedID == "test-catalog-row", "Return loads the selected catalog row through its callback")
     check(!window.isVisible, "keyboard checks never show a window")
 
+    let stageApp = AppDelegate()
+    let stageWindow = NativeUICheckWindow(contentRect: NSRect(x: -20000, y: -20000, width: 1220, height: 850), styleMask: [.titled, .resizable], backing: .buffered, defer: false)
+    stageWindow.isReleasedWhenClosed = false; stageApp.window = stageWindow
+    stageApp.session = session; stageApp.remote = RemoteMixer(library: stageApp.library)
+    stageApp.libraryPopover = LibraryPopover(library: stageApp.library)
+    stageApp.dashboard = WorkflowDashboardViewController(library: stageApp.library)
+    stageApp.sourceImport = SourceImportController()
+    stageApp.presentation = VideoPresentation(video: stageApp.video, preview: stageApp.preview)
+    stageApp.buildStudio(); stageApp.buildStemControls(session)
+    for size in [NSSize(width: 1220, height: 850), NSSize(width: 960, height: 700)] {
+        stageWindow.setContentSize(size); stageWindow.contentView?.layoutSubtreeIfNeeded()
+        check(stageApp.preview.frame == stageApp.stage.bounds, "video fills stage at \(Int(size.width)) by \(Int(size.height))")
+        stageApp.openDrawer("mixer", pinned: false)
+        stageWindow.contentView?.layoutSubtreeIfNeeded()
+        check(stageApp.stemSliders().allSatisfy { $0.bounds.width >= 95 && !$0.isHiddenOrHasHiddenAncestor }, "all six faders remain available at \(Int(size.width))")
+        stageApp.closeDrawer()
+    }
+    stageApp.stagePointer(NSPoint(x: stageApp.stage.bounds.width - 2, y: 300))
+    check(stageApp.drawer == "mixer" && !stageApp.drawerPinned, "right edge reveals unpinned mixer")
+    stageApp.focusStem(0)
+    check(stageApp.drawerPinned && stageWindow.firstResponder === stageApp.stemSliders().first, "keyboard reveals and pins mixer before focusing fader")
+    stageApp.closeDrawer()
+    check(stageApp.drawerHost.isHidden && !((stageWindow.firstResponder as? NSView).map({ $0.isDescendant(of: stageApp.drawerHost) }) ?? false), "closing drawer removes hidden keyboard focus")
+    stageApp.setChromeVisible(false)
+    check(stageApp.stageHeader.isHidden && stageApp.stageTransport.isHidden && !stageApp.preview.isHidden, "hiding chrome leaves the video visible")
+    stageApp.revealControls()
+    check(!stageApp.stageHeader.isHidden && !stageApp.stageTransport.isHidden, "interaction reveals transport and navigation")
+    stageApp.hideControlsTask?.cancel(); stageApp.closeDrawerTask?.cancel(); stageWindow.close()
+    let importer = SourceImportController()
+    importer.select(manifest.deletingLastPathComponent().appendingPathComponent("video.mp4"))
+    check(importer.file != nil && !importer.title.stringValue.isEmpty, "video selection sets file and editable title")
+    importer.source.stringValue = "https://youtu.be/nohQReM7BpI"
+    importer.controlTextDidChange(Notification(name: NSControl.textDidChangeNotification, object: importer.source))
+    check(importer.file == nil, "pasting a link supersedes the previous file selection")
+    check(SourceImportController.canonicalYouTube("https://youtu.be/nohQReM7BpI?tracking=discard") == "https://www.youtube.com/watch?v=nohQReM7BpI", "YouTube import strips tracking parameters")
+    check(SourceImportController.canonicalYouTube("https://youtube.com.evil.example/watch?v=nohQReM7BpI") == nil, "YouTube import rejects unrelated hosts")
+    check(SourceImportController.canonicalYouTube("https://youtube.com/playlist?list=example") == nil, "YouTube import rejects playlist-only URLs")
+
     let failed = results.filter { $0["passed"] as? Bool == false }
     let report: [String: Any] = ["suite": "native-ui-handlers", "checks": results,
         "passed": results.count - failed.count, "failed": failed.count,

@@ -54,7 +54,10 @@ func playerChecks(_ manifest: URL) async throws {
     try check(abs(actualMixGain(vocals) - trim * NativeSession.fixedMasterHeadroomLinear) < 0.00001, "reset restores trim plus fixed headroom")
     _ = await session.seek(0)
     session.play()
-    try await Task.sleep(for: .milliseconds(500))
+    let startDeadline = ProcessInfo.processInfo.systemUptime + 3
+    while session.player.currentTime().seconds <= 0.1 && ProcessInfo.processInfo.systemUptime < startDeadline {
+        try await Task.sleep(for: .milliseconds(100))
+    }
     try check(session.player.currentTime().seconds > 0.1, "normal play starts after readiness")
     session.pause()
     _ = await session.seek(session.package.manifest.duration - 0.3)
@@ -74,7 +77,9 @@ func playerChecks(_ manifest: URL) async throws {
     session.play()
     var replayClock = session.player.currentTime().seconds
     let replayDeadline = ProcessInfo.processInfo.systemUptime + 3
-    while replayClock >= 0.5 && ProcessInfo.processInfo.systemUptime < replayDeadline {
+    // A completed rewind can briefly report exactly zero before playback advances.
+    // Require both rewind and advancement within the original bounded deadline.
+    while (replayClock >= 0.8 || replayClock <= 0) && ProcessInfo.processInfo.systemUptime < replayDeadline {
         try await Task.sleep(for: .milliseconds(100)); replayClock = session.player.currentTime().seconds
     }
     try check(ended && replayClock < 0.8 && replayClock > 0 && endClock > session.package.manifest.duration - 0.3, "play rewinds after natural end (ended=\(ended), end=\(endClock), replay=\(replayClock))")

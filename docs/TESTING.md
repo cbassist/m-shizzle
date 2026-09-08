@@ -219,7 +219,7 @@ For symptom-specific investigation, use
 
 ## Native Mac player
 
-The [native player guide](mac-native-player.md) covers building, pages,
+The [native player guide](mac-native-player.md) covers building, the video stage, source imports,
 keyboard controls, shared-library caching and retained limitations.
 
 ```sh
@@ -238,3 +238,18 @@ These commands supplement the prescribed live checklist above; they do not
 replace the entire natural playthrough, playing drags, physical listening,
 output/display checks, or production website evidence. Retain original media
 hashes and inspect actual rendered output after changing playback gains.
+
+For the native import worker's failure boundaries:
+
+```sh
+python3 -m unittest discover -s evidence/spikes/mac-native-playback -p 'test_import_job.py'
+uv run --directory ingest ruff check ../evidence/spikes/mac-native-playback/import_job.py ../evidence/spikes/mac-native-playback/test_import_job.py
+```
+
+For the stage redesign, verify Library at the left edge, Mixer at the right,
+click/keyboard pinning, Escape, and full-screen idle hiding. Test file selection
+and a YouTube link through Add source with the designated acceptance song;
+inspect durable local status after closing/reopening. Local readiness must not
+be presented as shared publication. Check the web remote's faders in both
+directions and separately record physical iPad/projector acceptance. See the
+[stage checkpoint](../evidence/spikes/mac-native-playback/STAGE-RESULTS.md).

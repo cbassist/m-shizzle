@@ -14,11 +14,14 @@ swiftc -O -parse-as-library \
   "$repo_dir/evidence/spikes/mac-native-playback/NativeDesign.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/NativeKeyboard.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/WorkflowDashboard.swift" \
+  "$repo_dir/evidence/spikes/mac-native-playback/StageUI.swift" \
+  "$repo_dir/evidence/spikes/mac-native-playback/SourceImport.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/NativePlayerApp.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/PlayerChecks.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/NativeUIChecks.swift" \
   "$repo_dir/evidence/spikes/mac-native-playback/NativePlayback.swift" \
   -o "$app_dir/Contents/MacOS/NativePlayback"
+printf '%s\n' "$repo_dir" > "$app_dir/Contents/Resources/repository-path.txt"
 cat > "$app_dir/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

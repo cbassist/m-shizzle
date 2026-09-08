@@ -1,6 +1,8 @@
 # Current handoff
 
-The Mac work now includes the [native player and keyboard interface](mac-native-player.md).
+The Mac work now includes the [video-first native player, local import dialog, and iPad remote](mac-native-player.md).
+The latest [stage redesign checkpoint](../evidence/spikes/mac-native-playback/STAGE-RESULTS.md)
+records this build and the remaining shared-publication boundary.
 The user confirmed Star Wars playback at the other end and authorized player
 changes around the unchanged package and specifications. The shared catalog
 remains authoritative; native media is cached from published delivery URLs.

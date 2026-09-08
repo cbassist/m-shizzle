@@ -32,6 +32,7 @@ extension AppDelegate {
     func focusStem(_ index: Int) {
         guard session != nil, !loadingPackage else { return }
         showPage(0)
+        openDrawer("mixer", pinned: true)
         guard let slider = stemSliders().first(where: { $0.tag == index }) else { return }
         window.makeKeyAndOrderFront(nil)
         window.makeFirstResponder(slider)
@@ -52,6 +53,8 @@ extension AppDelegate {
               event.modifierFlags.intersection([.command, .control, .option]).isEmpty,
               !(event.window?.firstResponder is NSTextView),
               !(event.window?.firstResponder is NSTextField) else { return false }
+        keyboardControlsActive = true
+        revealControls()
         let key = event.charactersIgnoringModifiers?.lowercased() ?? ""
         if let number = Int(key), (1...6).contains(number), !event.isARepeat { focusStem(number - 1); return true }
         if let index = focusedStem(event), let session, !loadingPackage {
@@ -70,11 +73,16 @@ extension AppDelegate {
                 session.solos[index].toggle(); session.updateMix(); syncMixControls(); remote.publish(); return true
             }
             if event.keyCode == 53 {
-                window.makeFirstResponder(playButton)
+                closeDrawer()
+                window.makeFirstResponder(window.contentView)
                 for row in stemRows.arrangedSubviews { row.layer?.borderWidth = 1; row.layer?.borderColor = NSColor.white.withAlphaComponent(0.045).cgColor }
                 return true
             }
         }
+        if event.keyCode == 53, drawer != "none" { closeDrawer(); return true }
+        if key == "l" { libraryShortcut(); return true }
+        if key == "m" { openDrawer("mixer", pinned: true); return true }
+        if key == "/" { addSource(); return true }
         if event.keyCode == 49, !event.isARepeat {
             if let button = event.window?.firstResponder as? NSButton { button.performClick(nil) }
             else if event.window?.firstResponder is NSPopUpButton { return false }

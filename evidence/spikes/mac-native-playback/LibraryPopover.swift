@@ -42,9 +42,10 @@ final class LibraryPopover: NSViewController, NSTableViewDataSource, NSTableView
         sort.addItems(withTitles: ["Recently added", "Title", "Artist"])
         sort.target = self; sort.action = #selector(filter); sort.setAccessibilityLabel("Sort library")
         let tools = StudioStyle.stack([search, sort], spacing: 12)
-        let track = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("track")); track.title = "SONG / ARTIST"; track.width = 580; track.minWidth = 300
+        let track = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("track")); track.title = "SONG / ARTIST"; track.width = 330; track.minWidth = 250
         let duration = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("duration")); duration.title = "TIME"; duration.width = 80; duration.minWidth = 65; duration.maxWidth = 100
         table.addTableColumn(track); table.addTableColumn(duration)
+        table.columnAutoresizingStyle = .firstColumnOnlyAutoresizingStyle
         table.headerView = NSTableHeaderView()
         table.rowHeight = 65; table.intercellSpacing = NSSize(width: 12, height: 4)
         table.style = .fullWidth; table.backgroundColor = StudioStyle.background
