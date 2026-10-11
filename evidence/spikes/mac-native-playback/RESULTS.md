@@ -13,7 +13,7 @@ The test selected a published generation; it did not query the live database to
 establish which generation the web player currently selects.
 
 - Retrieved the original manifest and seven media files directly from S3 using
-  AWS CLI through Latchkey. No CDN URLs or media conversion were involved.
+  AWS CLI. No CDN URLs or media conversion were involved.
 - Total media: **135,600,598 bytes**. Every size and SHA-256 matched its published
   manifest integrity entry.
 - Six M4As fully decoded with `AVAudioFile`: stereo, 48 kHz,

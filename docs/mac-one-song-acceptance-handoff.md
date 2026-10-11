@@ -181,10 +181,9 @@ Resolve access only for the documented destination through a verified route,
 or state the precise missing prerequisite. No deployment or server change was
 performed for this proof.
 
-Ordinary AWS commands use the Mac's renewable default profile. Existing
-broker entry points are `/Users/seabass/.local/bin/latchkey project shizzle --
-command` and, only for production service credentials,
-`shizzle-production-services`. Production DB hostnames are not automatically
+Credentials come from Studio54 (`~/.config/studio54/run NAME -- COMMAND`); the
+Shizzle cloud keys are being rotated into it. Use production service
+credentials only when explicitly working with production. Production DB hostnames are not automatically
 local connections. Read local `AGENTS.md` credential guidance; do not copy
 secrets or change security/credential settings. AWS access does not establish
 VPS SSH access.

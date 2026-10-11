@@ -54,7 +54,8 @@ to loopback; this service is not a phone/remote inbox yet.
   the worker.
 
 No AWS or RunPod credentials enter this acquisition-only container. Follow the
-repository's Latchkey instructions for subsequent cloud integration.
+repository's Studio54 credential instructions (`AGENTS.md`) for subsequent
+cloud integration.
 
 ## Checks and acceptance
 

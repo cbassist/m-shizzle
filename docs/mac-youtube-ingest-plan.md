@@ -57,7 +57,7 @@ following was checked on this Mac on 2026-09-06:
 
 | Component | Software status | Connection details needed |
 |---|---|---|
-| S3 inspection and download | Official AWS CLI v2.36.40 installed for this user; direct S3 retrieval verified through Latchkey | Existing Latchkey project binding; bucket name and actual AWS region |
+| S3 inspection and download | Official AWS CLI v2.36.40 installed for this user; direct S3 retrieval verified | Shizzle AWS keys from Studio54 (pending rotation); bucket name and actual AWS region |
 | Docker acquisition worker | Docker 29.7.2; local arm64 image built and real concert download verified | No cloud credentials needed for this local slice; online inbox/archive connection follows |
 | RunPod fallback | Existing `HttpRunPodClient` uses HTTPS via the project's `httpx` dependency; no RunPod CLI dependency | `RUNPOD_API_KEY` and `RUNPOD_ENDPOINT_ID` on the service that dispatches jobs |
 | Native playback check | Swift 6.3.3; real S3 package fully decoded and native transport/UI exercised | Local package downloaded; playback itself needs no cloud credentials |
@@ -66,7 +66,7 @@ The AWS installer package was downloaded from AWS and verified as Amazon-signed
 and Apple-notarized. The installation is at
 `/Users/seabass/.local/share/aws-cli`, with commands in the existing
 `/Users/seabass/.local/bin` path. No shell profile changes were needed. Follow the
-current AGENTS.md Latchkey command wrapper; direct S3 reads now work through it.
+current AGENTS.md Studio54 credential instructions for S3 reads.
 Do not copy credentials into the repository or this downloader's configuration.
 
 RunPod offers the optional [`runpodctl` management CLI](https://docs.runpod.io/runpodctl/overview),
