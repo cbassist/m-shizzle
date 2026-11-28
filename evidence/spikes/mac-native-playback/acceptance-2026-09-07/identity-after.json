@@ -1,0 +1,99 @@
+{
+  "timestamp": "2026-09-07T12:16:48.635512+00:00",
+  "revision": "51d88bf44ad774a0e4596afdd4aeb34248a6faa3",
+  "source_id": "nohQReM7BpI",
+  "objects": [
+    {
+      "file": "/Users/seabass/Library/Application Support/Shizzle/ingest/downloads/ca56f6df-f9c8-4b26-b219-cd93bd4a7a69/source.mp4",
+      "bytes": 27828302,
+      "sha256": "27bc3bf689a39124e1b189c3498a566b02a5d4d9ceca4fe86594bb9e8210de71",
+      "matched": true
+    },
+    {
+      "file": "/Users/seabass/Library/Application Support/Shizzle/player/proofs/imperial-march-local-mps/manifest.json",
+      "bytes": 28677,
+      "sha256": "9c5210504f94b6ffac39c454b54197c1972cba623cabfd62792eed49b5dc63ec",
+      "matched": true
+    },
+    {
+      "file": "/Users/seabass/Documents/Projects/m-shizzle/output/mac-stem-separation/imperial-march-full-mps/stems/vocals.wav",
+      "bytes": 90267736,
+      "sha256": "ff606f9ee41fb39f48ec6d04230136154b986f4bbd9126de1d581687a296b47e",
+      "matched": true
+    },
+    {
+      "file": "/Users/seabass/Documents/Projects/m-shizzle/output/mac-stem-separation/imperial-march-full-mps/stems/drums.wav",
+      "bytes": 90267736,
+      "sha256": "303d43fcd4e9b4b63e96633e88cc1cdd030bdfd0ff1e4a01ef64f89e7a4220c4",
+      "matched": true
+    },
+    {
+      "file": "/Users/seabass/Documents/Projects/m-shizzle/output/mac-stem-separation/imperial-march-full-mps/stems/bass.wav",
+      "bytes": 90267736,
+      "sha256": "0c17485cee6b14f84e8e0e0a017e6e009a65f4deb58627bba5fe1478414412f4",
+      "matched": true
+    },
+    {
+      "file": "/Users/seabass/Documents/Projects/m-shizzle/output/mac-stem-separation/imperial-march-full-mps/stems/guitar.wav",
+      "bytes": 90267736,
+      "sha256": "a314661034ba0b272c59d6d03dcb77fdb49990dd45f0550b7843e867ca0fcd3d",
+      "matched": true
+    },
+    {
+      "file": "/Users/seabass/Documents/Projects/m-shizzle/output/mac-stem-separation/imperial-march-full-mps/stems/piano.wav",
+      "bytes": 90267736,
+      "sha256": "6eaf16015563d1b4851af43d41ca9923b253e6470919d0a2c3f7f27ae0d178a7",
+      "matched": true
+    },
+    {
+      "file": "/Users/seabass/Documents/Projects/m-shizzle/output/mac-stem-separation/imperial-march-full-mps/stems/shizzle.wav",
+      "bytes": 90267736,
+      "sha256": "ce9a06732fe69d1ce1827ed732af29f4f6fb7524211639f5721ce35e8a0c1f9d",
+      "matched": true
+    },
+    {
+      "file": "/Users/seabass/Library/Application Support/Shizzle/player/proofs/imperial-march-local-mps/stems/vocals.m4a",
+      "bytes": 7908893,
+      "sha256": "0e4ba9a67304ef312666f62788f890a7e049133819f0b92ab6ba78612714cc81",
+      "matched": true
+    },
+    {
+      "file": "/Users/seabass/Library/Application Support/Shizzle/player/proofs/imperial-march-local-mps/stems/drums.m4a",
+      "bytes": 8638350,
+      "sha256": "92e50aebbc794cb43731987d2ab2ec4b4a93d617c67f3affa1fae355885ff509",
+      "matched": true
+    },
+    {
+      "file": "/Users/seabass/Library/Application Support/Shizzle/player/proofs/imperial-march-local-mps/stems/bass.m4a",
+      "bytes": 7726199,
+      "sha256": "5e60c7af6aaddfcd047827595919eb4e2818e8ca90dd840160cfd8b96523d048",
+      "matched": true
+    },
+    {
+      "file": "/Users/seabass/Library/Application Support/Shizzle/player/proofs/imperial-march-local-mps/stems/guitar.m4a",
+      "bytes": 8338639,
+      "sha256": "d3f76daebdd05b77bbdce678b66df93a5914d178906106a24c83f98105760178",
+      "matched": true
+    },
+    {
+      "file": "/Users/seabass/Library/Application Support/Shizzle/player/proofs/imperial-march-local-mps/stems/piano.m4a",
+      "bytes": 8036053,
+      "sha256": "62fd63bfb8a937eb504e48bbb7b83f51bd4793741d5d49c8aef8f68dc2145dc7",
+      "matched": true
+    },
+    {
+      "file": "/Users/seabass/Library/Application Support/Shizzle/player/proofs/imperial-march-local-mps/stems/shizzle.m4a",
+      "bytes": 7772799,
+      "sha256": "f0c23ac385f2a4595a2ad01abd843e8c0b0c4e8e74498a7f4b9e6fa41a7cc1f6",
+      "matched": true
+    },
+    {
+      "file": "/Users/seabass/Library/Application Support/Shizzle/player/proofs/imperial-march-local-mps/video.mp4",
+      "bytes": 27054184,
+      "sha256": "a8a32a49f233fcf679e4e6a3aa2eea59d7e992edc512d6ea17a45e56b3741415",
+      "matched": true
+    }
+  ],
+  "passed": true,
+  "purpose": "After native app changes; media bytes must remain unchanged"
+}

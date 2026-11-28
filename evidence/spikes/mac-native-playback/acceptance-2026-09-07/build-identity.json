@@ -1,0 +1,17 @@
+{
+  "binary_sha256": "2485ebccbc960de2ab67b5a9337d7087d58eb685f4e444cfcda803673632c700",
+  "source_hashes": {
+    "evidence/spikes/mac-native-playback/RemoteMixer.swift": "12bfd909755e6a4d58fd4a66f896f3ffc97056e91f6fb98132d6a8a2744d5f17",
+    "evidence/spikes/mac-native-playback/NativePlayback.swift": "0b62513579ea26fc71574466db86c95284103eabc8014adf01d4dbfde85d6775",
+    "evidence/spikes/mac-native-playback/NativeUIChecks.swift": "85439e775e027b8d97cc9d431b543a334458f547871696dc6e1b4da387e81ccc",
+    "evidence/spikes/mac-native-playback/VideoPresentation.swift": "efcf5e920ba2d930e1d576d7a438517cc830ae8127d2f44c68d7bc18ce0dd387",
+    "evidence/spikes/mac-native-playback/WorkflowDashboard.swift": "9df609b8facd610e6864032c8c2ca6055a64bfe719867888827083de67195ad5",
+    "evidence/spikes/mac-native-playback/LibraryPopover.swift": "63b987f16429ce99c5f8674c48c4e5216388331e008fa043336c7a4700349fc6",
+    "evidence/spikes/mac-native-playback/PlayerChecks.swift": "39bcce146db718f9e4206ca3e5cb6c4fef0e9bd27cf04d7f540d1781db37103c",
+    "evidence/spikes/mac-native-playback/NativePlayerApp.swift": "21be41a68e39ad6483e604f5e5457183d238ac9187e149ec989c4a0042e64115",
+    "evidence/spikes/mac-native-playback/AudioOutputs.swift": "3d8e438e904405d22ae6cd4fd70440f67dde58f26da6fd2f1d7ffd8d65c24a6d",
+    "evidence/spikes/mac-native-playback/NativeDesign.swift": "c8d1c6ce62bc6e559d0e4af1f8636c87598c221d20f475d483d72526879721bb",
+    "evidence/spikes/mac-native-playback/SharedLibrary.swift": "d5faea745e0bc2303531f0ad47efc4f2b4eb9b0450d9cd5567bbb2ecdae9b85f",
+    "evidence/spikes/mac-native-playback/NativeKeyboard.swift": "d23e37dc12fba43c292aeae3ab4242d3940bcb4009d326d1fec063538e6a5d96"
+  }
+}

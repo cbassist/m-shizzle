@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-09-07T12:19:55.057487+00:00",
+  "method": "Actual current NativeSession.mix via Apple AVAssetReaderAudioMixOutput, offline full-song float32 stereo 44100 Hz; unity user master",
+  "fixed_master_headroom_db": -3,
+  "frames": 11283456,
+  "native_source_sha256": "19a392a2ef22e5012cb6596ce8c164e2166fe25979c8b3378d0b7eb31a8e6a79",
+  "render_sha256": "d3307e26efb98a3d1d920fcffe3aee30f2b32f30c37493597838388ea60a9c0b",
+  "measurement": {
+    "integrated_lufs": -14.4,
+    "loudness_range_lu": 4.1,
+    "true_peak_dbtp": -3.7,
+    "sample_peak_dbfs": -3.849552,
+    "min_sample": -0.641254,
+    "max_sample": 0.641981,
+    "nan_samples": 0,
+    "infinite_samples": 0,
+    "additional_common_gain_db": 0.0,
+    "sample_clipping": false,
+    "passed_pre_limiter": true
+  },
+  "live_device_capture": false
+}

@@ -55,3 +55,19 @@ Portable lessons and fleet coordination live in the
 hard-won history behind this repo's deploy pipeline. Reusable skills come
 from the Capability Library (`D:\Projects\Capability-library`, installed
 per-project into `.agents/skills/`).
+
+## Credentials
+
+Credentials come from the Studio54 vault. Run a command with an enrolled
+agent's keys injected as environment variables:
+`~/.config/studio54/run NAME -- COMMAND`.
+
+The Shizzle cloud keys (AWS, S3 media bucket, RunPod, CloudFront) are not in
+Studio54 yet; they are being rotated into project `s54-keys`. Until that is
+done, AWS, RunPod, and CloudFront work from this Mac has no credentials. Do not
+copy credentials into `.env`, source, chat, or Git.
+
+Use the production service credentials only when explicitly working with
+production; the production database hostname is not a local connection.
+Production deployment, IAM administration, and domain registration permissions
+are separate from S3/RunPod access.

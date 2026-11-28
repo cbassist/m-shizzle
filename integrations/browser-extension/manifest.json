@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Send to Shizzle",
+  "version": "0.1.0",
+  "description": "Send a YouTube video to the Shizzle download queue on this computer.",
+  "permissions": ["activeTab", "contextMenus"],
+  "action": { "default_title": "Download with Shizzle" },
+  "background": { "service_worker": "background.js" }
+}

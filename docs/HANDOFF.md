@@ -1,4 +1,26 @@
+The [shared-library contribution implementation](shared-library.md) adds completed-media
+intake and automatic Mac publication behind a server rollout flag. Selected Mac
+songs are retained locally; metadata-only changes update the saved manifest.
+Production deployment and live Imperial March publication/playback acceptance
+remain pending; see the dated implementation evidence linked from that guide.
+
 # Current handoff
+
+The Mac work now includes the [video-first native player, local import dialog, and iPad remote](mac-native-player.md).
+The latest [stage redesign checkpoint](../evidence/spikes/mac-native-playback/STAGE-RESULTS.md)
+records this build and the remaining shared-publication boundary.
+The user confirmed Star Wars playback at the other end and authorized player
+changes around the unchanged package and specifications. The shared catalog
+remains authoritative; native media is cached from published delivery URLs.
+
+The [2026-09-07 native checkpoint](../evidence/spikes/mac-native-playback/acceptance-2026-09-07/README.md)
+records the results and remaining UI/listening/display checks. Resume there.
+
+For the retained acceptance history on `codex/mac-youtube-ingest`, see the
+[one-song acceptance handoff](mac-one-song-acceptance-handoff.md). The complete
+Star Wars song is already downloaded, locally separated, and converted into
+the shared delivery format. The prescribed acceptance checklist remains required; native command checks
+alone are not completion. Dated baseline and updated-player evidence are retained.
 
 Use the [README](../README.md) for the application overview and
 [Setup](SETUP.md) to bring up the API, player, or cloud pipeline.

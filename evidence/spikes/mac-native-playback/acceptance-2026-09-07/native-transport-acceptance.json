@@ -1,0 +1,2486 @@
+{
+  "candidate": {
+    "artist": "Galactic Empire",
+    "duration": 255.86068027210885,
+    "stems": [
+      {
+        "default_gain_db": -4.4,
+        "file": "stems/vocals.m4a",
+        "id": "vocals"
+      },
+      {
+        "default_gain_db": -4.4,
+        "file": "stems/drums.m4a",
+        "id": "drums"
+      },
+      {
+        "default_gain_db": -4.4,
+        "file": "stems/bass.m4a",
+        "id": "bass"
+      },
+      {
+        "default_gain_db": -4.4,
+        "file": "stems/guitar.m4a",
+        "id": "guitar"
+      },
+      {
+        "default_gain_db": -4.4,
+        "file": "stems/piano.m4a",
+        "id": "piano"
+      },
+      {
+        "default_gain_db": -4.4,
+        "file": "stems/shizzle.m4a",
+        "id": "shizzle"
+      }
+    ],
+    "title": "Star Wars \u2014 The Imperial March \u00b7 local separation proof",
+    "video": "video.mp4"
+  },
+  "finished_at": "2026-09-07T12:15:28Z",
+  "limits": {
+    "pause_clock_tolerance_seconds": 0.1,
+    "seek_accuracy_seconds": 0.05,
+    "seek_settlement_seconds": 3,
+    "video_clock_threshold_seconds": 0.05
+  },
+  "manifest_path": "/Users/seabass/Library/Application Support/Shizzle/player/proofs/imperial-march-local-mps/manifest.json",
+  "media_source_sha256": "27bc3bf689a39124e1b189c3498a566b02a5d4d9ceca4fe86594bb9e8210de71",
+  "muted": true,
+  "native_session_source_filename": "output/one-song-acceptance/2026-09-07/native-studio/NativeSessionStudioSource.swift",
+  "native_session_source_sha256": "19a392a2ef22e5012cb6596ce8c164e2166fe25979c8b3378d0b7eb31a8e6a79",
+  "phases": [
+    {
+      "composition_mapping": [
+        {
+          "kind": "video",
+          "timeline_duration": 255.86068027210885,
+          "timeline_start": 0
+        },
+        {
+          "kind": "audio",
+          "stem_id": "vocals",
+          "timeline_duration": 255.86068027210885,
+          "timeline_start": 0
+        },
+        {
+          "kind": "audio",
+          "stem_id": "drums",
+          "timeline_duration": 255.86068027210885,
+          "timeline_start": 0
+        },
+        {
+          "kind": "audio",
+          "stem_id": "bass",
+          "timeline_duration": 255.86068027210885,
+          "timeline_start": 0
+        },
+        {
+          "kind": "audio",
+          "stem_id": "guitar",
+          "timeline_duration": 255.86068027210885,
+          "timeline_start": 0
+        },
+        {
+          "kind": "audio",
+          "stem_id": "piano",
+          "timeline_duration": 255.86068027210885,
+          "timeline_start": 0
+        },
+        {
+          "kind": "audio",
+          "stem_id": "shizzle",
+          "timeline_duration": 255.86068027210885,
+          "timeline_start": 0
+        }
+      ],
+      "finished_at": "2026-09-07T12:10:34Z",
+      "item_error": null,
+      "item_status": "readyToPlay",
+      "name": "ready_and_mapping",
+      "shared_timeline": true,
+      "status": "PASS"
+    },
+    {
+      "finished_at": "2026-09-07T12:10:50Z",
+      "name": "seeded_seeks",
+      "passed": 20,
+      "rows": [
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.23059491062811333,
+          "completed": true,
+          "index": 1,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.3057384166677366,
+          "pass": true,
+          "requested_seconds": 124.54067587442316,
+          "seek_seconds": 124.54065759637189,
+          "settlement_seconds": 0.23812054166774033,
+          "total_seconds": 0.5438620833374443
+        },
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.23220915847845802,
+          "completed": true,
+          "index": 2,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.3107866249993094,
+          "pass": true,
+          "requested_seconds": 23.19910413884182,
+          "seek_seconds": 23.19909297052154,
+          "settlement_seconds": 0.2286180000010063,
+          "total_seconds": 0.5394114166629151
+        },
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.2433079097573696,
+          "completed": true,
+          "index": 3,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.315698666665412,
+          "pass": true,
+          "requested_seconds": 23.266101955788248,
+          "seek_seconds": 23.26609977324263,
+          "settlement_seconds": 0.2326368750000256,
+          "total_seconds": 0.5483439166637254
+        },
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.2387013232766435,
+          "completed": true,
+          "index": 4,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.31312099999922793,
+          "pass": true,
+          "requested_seconds": 175.06744920853507,
+          "seek_seconds": 175.06743764172336,
+          "settlement_seconds": 0.24089020833343966,
+          "total_seconds": 0.5540156249990105
+        },
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.23842294890249605,
+          "completed": true,
+          "index": 5,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.3151949583334499,
+          "pass": true,
+          "requested_seconds": 52.14853529774748,
+          "seek_seconds": 52.14852607709751,
+          "settlement_seconds": 0.23166212499927497,
+          "total_seconds": 0.5468755833353498
+        },
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.23796181866214283,
+          "completed": true,
+          "index": 6,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.3116870416633901,
+          "pass": true,
+          "requested_seconds": 81.93421726686346,
+          "seek_seconds": 81.93419501133786,
+          "settlement_seconds": 0.23702483333909186,
+          "total_seconds": 0.5487184166704537
+        },
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.23943426327437578,
+          "completed": true,
+          "index": 7,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.3144584166657296,
+          "pass": true,
+          "requested_seconds": 173.997874070677,
+          "seek_seconds": 173.99786848072563,
+          "settlement_seconds": 0.23684358333412092,
+          "total_seconds": 0.5513082916659187
+        },
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.23946619517006873,
+          "completed": true,
+          "index": 8,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.3129972083333996,
+          "pass": true,
+          "requested_seconds": 11.557689495047843,
+          "seek_seconds": 11.557687074829932,
+          "settlement_seconds": 0.23683899999741698,
+          "total_seconds": 0.5498418749994016
+        },
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.2377411273673431,
+          "completed": true,
+          "index": 9,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.31371858333295677,
+          "pass": true,
+          "requested_seconds": 180.12022237110884,
+          "seek_seconds": 180.12020408163266,
+          "settlement_seconds": 0.2364839166693855,
+          "total_seconds": 0.5502112083340762
+        },
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.23824824443083514,
+          "completed": true,
+          "index": 10,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.31225000000267755,
+          "pass": true,
+          "requested_seconds": 127.05814616614799,
+          "seek_seconds": 127.05814058956916,
+          "settlement_seconds": 0.23885108333342941,
+          "total_seconds": 0.5511052916699555
+        },
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.24808650549886124,
+          "completed": true,
+          "index": 11,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.3180577083330718,
+          "pass": true,
+          "requested_seconds": 141.56521563753572,
+          "seek_seconds": 141.56521541950113,
+          "settlement_seconds": 0.2407372499947087,
+          "total_seconds": 0.5588008333288599
+        },
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.24176850375511094,
+          "completed": true,
+          "index": 12,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.3177688333307742,
+          "pass": true,
+          "requested_seconds": 86.5465356198951,
+          "seek_seconds": 86.5465306122449,
+          "settlement_seconds": 0.23436495833448134,
+          "total_seconds": 0.5521377083350671
+        },
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.24404759468026782,
+          "completed": true,
+          "index": 13,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.313541041672579,
+          "pass": true,
+          "requested_seconds": 192.7207695048612,
+          "seek_seconds": 192.72074829931972,
+          "settlement_seconds": 0.23355974999867612,
+          "total_seconds": 0.5471080416682526
+        },
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.24090063466666578,
+          "completed": true,
+          "index": 14,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.3184152499961783,
+          "pass": true,
+          "requested_seconds": 48.973334691663425,
+          "seek_seconds": 48.973333333333336,
+          "settlement_seconds": 0.23645529166969936,
+          "total_seconds": 0.5548742916653282
+        },
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.23482815576642224,
+          "completed": true,
+          "index": 15,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.30803258332889527,
+          "pass": true,
+          "requested_seconds": 153.66438261030538,
+          "seek_seconds": 153.66437641723357,
+          "settlement_seconds": 0.23232437499973457,
+          "total_seconds": 0.5403611666624784
+        },
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.23402606177097596,
+          "completed": true,
+          "index": 16,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.3092622083349852,
+          "pass": true,
+          "requested_seconds": 129.3435266033678,
+          "seek_seconds": 129.34351473922902,
+          "settlement_seconds": 0.23011899999983143,
+          "total_seconds": 0.5393867083403165
+        },
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.2357735478027223,
+          "completed": true,
+          "index": 17,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.30919604166410863,
+          "pass": true,
+          "requested_seconds": 215.21750376646276,
+          "seek_seconds": 215.21748299319728,
+          "settlement_seconds": 0.23120162499981234,
+          "total_seconds": 0.5404011666614679
+        },
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.239025850040818,
+          "completed": true,
+          "index": 18,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.31607862500095507,
+          "pass": true,
+          "requested_seconds": 76.00224970010053,
+          "seek_seconds": 76.00224489795919,
+          "settlement_seconds": 0.2294044166628737,
+          "total_seconds": 0.5454904583311873
+        },
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.23873821671429596,
+          "completed": true,
+          "index": 19,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.3125381666686735,
+          "pass": true,
+          "requested_seconds": 161.4843038435195,
+          "seek_seconds": 161.4842857142857,
+          "settlement_seconds": 0.23508849999780068,
+          "total_seconds": 0.5476320416637463
+        },
+        {
+          "accurate": true,
+          "advanced": true,
+          "advanced_seconds": 0.24006047939001007,
+          "completed": true,
+          "index": 20,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "observation_seconds": 0.3118433333293069,
+          "pass": true,
+          "requested_seconds": 121.62590010332585,
+          "seek_seconds": 121.62589569160998,
+          "settlement_seconds": 0.23894133333669743,
+          "total_seconds": 0.5507912500033854
+        }
+      ],
+      "seed": 1511464998,
+      "status": "PASS",
+      "total": 20
+    },
+    {
+      "finished_at": "2026-09-07T12:11:07Z",
+      "name": "pause_resume_cycles",
+      "passed": 12,
+      "rows": [
+        {
+          "index": 1,
+          "pass": true,
+          "paused_delta": 0.0006990419999937103,
+          "resume_delta": 0.6891305200000062
+        },
+        {
+          "index": 2,
+          "pass": true,
+          "paused_delta": 0.00042591699998695276,
+          "resume_delta": 0.6942045060000055
+        },
+        {
+          "index": 3,
+          "pass": true,
+          "paused_delta": 0.00043770799999265364,
+          "resume_delta": 0.6952470009999985
+        },
+        {
+          "index": 4,
+          "pass": true,
+          "paused_delta": 0.0003954999999962183,
+          "resume_delta": 0.7225572830000004
+        },
+        {
+          "index": 5,
+          "pass": true,
+          "paused_delta": 0.0004245000000082655,
+          "resume_delta": 0.7134869049999963
+        },
+        {
+          "index": 6,
+          "pass": true,
+          "paused_delta": 0.0006432090000032531,
+          "resume_delta": 0.6901400609999939
+        },
+        {
+          "index": 7,
+          "pass": true,
+          "paused_delta": 0.00046212499998432577,
+          "resume_delta": 0.6984532720000232
+        },
+        {
+          "index": 8,
+          "pass": true,
+          "paused_delta": 0.000276208000002498,
+          "resume_delta": 0.6982130540000071
+        },
+        {
+          "index": 9,
+          "pass": true,
+          "paused_delta": 0.000563332999973909,
+          "resume_delta": 0.7157900540000242
+        },
+        {
+          "index": 10,
+          "pass": true,
+          "paused_delta": 0.0005489580000244132,
+          "resume_delta": 0.6926356159999898
+        },
+        {
+          "index": 11,
+          "pass": true,
+          "paused_delta": 0.00031395799999245355,
+          "resume_delta": 0.6870548230000111
+        },
+        {
+          "index": 12,
+          "pass": true,
+          "paused_delta": 0.00013829099998474703,
+          "resume_delta": 0.7059078789999944
+        }
+      ],
+      "status": "PASS",
+      "total": 12
+    },
+    {
+      "finished_at": "2026-09-07T12:11:10Z",
+      "limit": "No frame timestamp comparison was asserted unless AVPlayerItemVideoOutput yielded frames",
+      "name": "video_output_timing",
+      "physical_sync_asserted": false,
+      "samples": [
+        {
+          "absolute_difference_seconds": 0.032361038,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 0,
+          "player_seconds": 0.032361038
+        },
+        {
+          "absolute_difference_seconds": 0.0036634546666666767,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 0.13333333333333333,
+          "player_seconds": 0.136996788
+        },
+        {
+          "absolute_difference_seconds": 0.009274912666666663,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 0.23333333333333334,
+          "player_seconds": 0.242608246
+        },
+        {
+          "absolute_difference_seconds": 0.010137287666666661,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 0.3333333333333333,
+          "player_seconds": 0.343470621
+        },
+        {
+          "absolute_difference_seconds": 0.015968758666666638,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 0.43333333333333335,
+          "player_seconds": 0.449302092
+        },
+        {
+          "absolute_difference_seconds": 0.02144796766666668,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 0.5333333333333333,
+          "player_seconds": 0.554781301
+        },
+        {
+          "absolute_difference_seconds": 0.02483863366666672,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 0.6333333333333333,
+          "player_seconds": 0.658171967
+        },
+        {
+          "absolute_difference_seconds": 0.031740467666666716,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 0.7333333333333333,
+          "player_seconds": 0.765073801
+        },
+        {
+          "absolute_difference_seconds": 0.0012398843333333298,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 0.8666666666666667,
+          "player_seconds": 0.867906551
+        },
+        {
+          "absolute_difference_seconds": 0.007075259333333306,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 0.9666666666666667,
+          "player_seconds": 0.973741926
+        },
+        {
+          "absolute_difference_seconds": 0.010388551333333274,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 1.0666666666666667,
+          "player_seconds": 1.077055218
+        },
+        {
+          "absolute_difference_seconds": 0.016046759333333327,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 1.1666666666666667,
+          "player_seconds": 1.182713426
+        },
+        {
+          "absolute_difference_seconds": 0.01832817633333339,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 1.2666666666666666,
+          "player_seconds": 1.284994843
+        },
+        {
+          "absolute_difference_seconds": 0.020306718333333196,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 1.3666666666666667,
+          "player_seconds": 1.386973385
+        },
+        {
+          "absolute_difference_seconds": 0.02093433533333333,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 1.4666666666666666,
+          "player_seconds": 1.487601002
+        },
+        {
+          "absolute_difference_seconds": 0.026334544333333376,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 1.5666666666666667,
+          "player_seconds": 1.593001211
+        },
+        {
+          "absolute_difference_seconds": 0.029586835333333283,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 1.6666666666666667,
+          "player_seconds": 1.696253502
+        },
+        {
+          "absolute_difference_seconds": 0.03326208533333341,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 1.7666666666666666,
+          "player_seconds": 1.799928752
+        },
+        {
+          "absolute_difference_seconds": 0.006890711000000049,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 1.9,
+          "player_seconds": 1.906890711
+        },
+        {
+          "absolute_difference_seconds": 0.007440745999999887,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 2,
+          "player_seconds": 2.007440746
+        },
+        {
+          "absolute_difference_seconds": 0.013053204999999846,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 2.1,
+          "player_seconds": 2.113053205
+        },
+        {
+          "absolute_difference_seconds": 0.016453537999999934,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 2.2,
+          "player_seconds": 2.216453538
+        },
+        {
+          "absolute_difference_seconds": 0.022083621000000164,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 2.3,
+          "player_seconds": 2.322083621
+        },
+        {
+          "absolute_difference_seconds": 0.02522678799999989,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 2.4,
+          "player_seconds": 2.425226788
+        },
+        {
+          "absolute_difference_seconds": 0.031537877999999964,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 2.5,
+          "player_seconds": 2.531537878
+        },
+        {
+          "absolute_difference_seconds": 0.03228908600000002,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 2.6,
+          "player_seconds": 2.632289086
+        },
+        {
+          "absolute_difference_seconds": 0.03281458599999976,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 2.7,
+          "player_seconds": 2.732814586
+        },
+        {
+          "absolute_difference_seconds": 0.004243919666666596,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 2.8333333333333335,
+          "player_seconds": 2.837577253
+        },
+        {
+          "absolute_difference_seconds": 0.005189585666666829,
+          "decoded_frame_available": true,
+          "decoded_timestamp_seconds": 2.933333333333333,
+          "player_seconds": 2.938522919
+        }
+      ],
+      "status": "PASS",
+      "threshold_seconds": 0.05
+    },
+    {
+      "end_clock": 255.86068027210885,
+      "ended_notification_observed": true,
+      "explicit_seek_zero_restart_clock": 0.43011212,
+      "finished_at": "2026-09-07T12:15:28Z",
+      "item_error": null,
+      "item_status": "readyToPlay",
+      "name": "natural_playthrough_and_replay",
+      "natural_duration_seconds": 256.242031458336,
+      "replay_clock": 0.107630002,
+      "replay_pass": true,
+      "samples": [
+        {
+          "elapsed": 1.0044087916685385,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 1.149229833,
+          "time_control": 2
+        },
+        {
+          "elapsed": 2.006254333333345,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 2.151090947,
+          "time_control": 2
+        },
+        {
+          "elapsed": 3.0069829166677664,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 3.151798686,
+          "time_control": 2
+        },
+        {
+          "elapsed": 4.017662166668742,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 4.16247288,
+          "time_control": 2
+        },
+        {
+          "elapsed": 5.01974933333986,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 5.164580499,
+          "time_control": 2
+        },
+        {
+          "elapsed": 6.020470833333093,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 6.165304511,
+          "time_control": 2
+        },
+        {
+          "elapsed": 7.028591291673365,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 7.17339771,
+          "time_control": 2
+        },
+        {
+          "elapsed": 8.030551791671314,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 8.175361844,
+          "time_control": 2
+        },
+        {
+          "elapsed": 9.036111125002208,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 9.180923952,
+          "time_control": 2
+        },
+        {
+          "elapsed": 10.048869041667785,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 10.193603689,
+          "time_control": 2
+        },
+        {
+          "elapsed": 11.054388125005062,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 11.199200805,
+          "time_control": 2
+        },
+        {
+          "elapsed": 12.057291958335554,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 12.202091043,
+          "time_control": 2
+        },
+        {
+          "elapsed": 13.062622708333947,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 13.20743085,
+          "time_control": 2
+        },
+        {
+          "elapsed": 14.06784883333603,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 14.212666413,
+          "time_control": 2
+        },
+        {
+          "elapsed": 15.074672125003417,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 15.219498963,
+          "time_control": 2
+        },
+        {
+          "elapsed": 16.07821912500367,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 16.223038567,
+          "time_control": 2
+        },
+        {
+          "elapsed": 17.083984875003807,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 17.228795427,
+          "time_control": 2
+        },
+        {
+          "elapsed": 18.089091083333187,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 18.233906813,
+          "time_control": 2
+        },
+        {
+          "elapsed": 19.095029833333683,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 19.239830372,
+          "time_control": 2
+        },
+        {
+          "elapsed": 20.10008279167232,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 20.244840646,
+          "time_control": 2
+        },
+        {
+          "elapsed": 21.101686541667732,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 21.246488116,
+          "time_control": 2
+        },
+        {
+          "elapsed": 22.104826166672865,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 22.2496306,
+          "time_control": 2
+        },
+        {
+          "elapsed": 23.113747875002446,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 23.258532936,
+          "time_control": 2
+        },
+        {
+          "elapsed": 24.119319541670848,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 24.264118469,
+          "time_control": 2
+        },
+        {
+          "elapsed": 25.12360083333624,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 25.268408865,
+          "time_control": 2
+        },
+        {
+          "elapsed": 26.12863087500591,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 26.273428715,
+          "time_control": 2
+        },
+        {
+          "elapsed": 27.133686750006746,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 27.278489052,
+          "time_control": 2
+        },
+        {
+          "elapsed": 28.139027416669705,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 28.283817388,
+          "time_control": 2
+        },
+        {
+          "elapsed": 29.14460950000648,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 29.289402517,
+          "time_control": 2
+        },
+        {
+          "elapsed": 30.150383500003954,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 30.295137356,
+          "time_control": 2
+        },
+        {
+          "elapsed": 31.15471037500538,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 31.299491386,
+          "time_control": 2
+        },
+        {
+          "elapsed": 32.16012758333818,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 32.304920058,
+          "time_control": 2
+        },
+        {
+          "elapsed": 33.163787833334936,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 33.308568727,
+          "time_control": 2
+        },
+        {
+          "elapsed": 34.16786645833781,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 34.312660391,
+          "time_control": 2
+        },
+        {
+          "elapsed": 35.17525479166943,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 35.320038143,
+          "time_control": 2
+        },
+        {
+          "elapsed": 36.1790167500003,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 36.323805126,
+          "time_control": 2
+        },
+        {
+          "elapsed": 37.184136166666576,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 37.328919549,
+          "time_control": 2
+        },
+        {
+          "elapsed": 38.184484000004886,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 38.329287078,
+          "time_control": 2
+        },
+        {
+          "elapsed": 39.19429954166844,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 39.339089353,
+          "time_control": 2
+        },
+        {
+          "elapsed": 40.19979012499971,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 40.344540109,
+          "time_control": 2
+        },
+        {
+          "elapsed": 41.20445770833612,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 41.349248777,
+          "time_control": 2
+        },
+        {
+          "elapsed": 42.20925287499995,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 42.354031531,
+          "time_control": 2
+        },
+        {
+          "elapsed": 43.213728500006255,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 43.358510059,
+          "time_control": 2
+        },
+        {
+          "elapsed": 44.219356583336776,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 44.364152724,
+          "time_control": 2
+        },
+        {
+          "elapsed": 45.22209779167315,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 45.366885373,
+          "time_control": 2
+        },
+        {
+          "elapsed": 46.22654370833334,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 46.371323752,
+          "time_control": 2
+        },
+        {
+          "elapsed": 47.230723375003436,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 47.375510555,
+          "time_control": 2
+        },
+        {
+          "elapsed": 48.23898383334017,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 48.383768475,
+          "time_control": 2
+        },
+        {
+          "elapsed": 49.239450166671304,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 49.384223153,
+          "time_control": 2
+        },
+        {
+          "elapsed": 50.24633300000278,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 50.391099396,
+          "time_control": 2
+        },
+        {
+          "elapsed": 51.254551333338895,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 51.399315521,
+          "time_control": 2
+        },
+        {
+          "elapsed": 52.2586966250019,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 52.403485402,
+          "time_control": 2
+        },
+        {
+          "elapsed": 53.26595200000156,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 53.410724938,
+          "time_control": 2
+        },
+        {
+          "elapsed": 54.269691791669175,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 54.414454984,
+          "time_control": 2
+        },
+        {
+          "elapsed": 55.27373487500154,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 55.418501937,
+          "time_control": 2
+        },
+        {
+          "elapsed": 56.279388166673016,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 56.424172479,
+          "time_control": 2
+        },
+        {
+          "elapsed": 57.28316120833915,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 57.427922794,
+          "time_control": 2
+        },
+        {
+          "elapsed": 58.28905845833651,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 58.433828184,
+          "time_control": 2
+        },
+        {
+          "elapsed": 59.2944055833359,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 59.43916482,
+          "time_control": 2
+        },
+        {
+          "elapsed": 60.30013187500299,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 60.44487101,
+          "time_control": 2
+        },
+        {
+          "elapsed": 61.304558541669394,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 61.449311575,
+          "time_control": 2
+        },
+        {
+          "elapsed": 62.30484020833683,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 62.449593693,
+          "time_control": 2
+        },
+        {
+          "elapsed": 63.30717245833512,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 63.451931258,
+          "time_control": 2
+        },
+        {
+          "elapsed": 64.3112815833374,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 64.456029741,
+          "time_control": 2
+        },
+        {
+          "elapsed": 65.32146212500083,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 65.466231633,
+          "time_control": 2
+        },
+        {
+          "elapsed": 66.32919962500455,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 66.473957797,
+          "time_control": 2
+        },
+        {
+          "elapsed": 67.33461370833538,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 67.479364906,
+          "time_control": 2
+        },
+        {
+          "elapsed": 68.33893658333545,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 68.483702877,
+          "time_control": 2
+        },
+        {
+          "elapsed": 69.34373608333408,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 69.488498735,
+          "time_control": 2
+        },
+        {
+          "elapsed": 70.35011633333488,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 70.494830649,
+          "time_control": 2
+        },
+        {
+          "elapsed": 71.35453604166833,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 71.499300073,
+          "time_control": 2
+        },
+        {
+          "elapsed": 72.36008712500188,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 72.504829687,
+          "time_control": 2
+        },
+        {
+          "elapsed": 73.36238550000417,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 73.507141542,
+          "time_control": 2
+        },
+        {
+          "elapsed": 74.3638300833336,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 74.508583432,
+          "time_control": 2
+        },
+        {
+          "elapsed": 75.37483625000459,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 75.519579247,
+          "time_control": 2
+        },
+        {
+          "elapsed": 76.37911966667161,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 76.52386523,
+          "time_control": 2
+        },
+        {
+          "elapsed": 77.38451595833612,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 77.529273299,
+          "time_control": 2
+        },
+        {
+          "elapsed": 78.38895245833555,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 78.533698112,
+          "time_control": 2
+        },
+        {
+          "elapsed": 79.39505654166715,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 79.539802745,
+          "time_control": 2
+        },
+        {
+          "elapsed": 80.40009008333436,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 80.544807584,
+          "time_control": 2
+        },
+        {
+          "elapsed": 81.4028130000006,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 81.547546721,
+          "time_control": 2
+        },
+        {
+          "elapsed": 82.4059823333373,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 82.550728641,
+          "time_control": 2
+        },
+        {
+          "elapsed": 83.40652375000354,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 83.551262742,
+          "time_control": 2
+        },
+        {
+          "elapsed": 84.40973883333936,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 84.554469652,
+          "time_control": 2
+        },
+        {
+          "elapsed": 85.41009579166712,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 85.55483698,
+          "time_control": 2
+        },
+        {
+          "elapsed": 86.41373345833563,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 86.558471117,
+          "time_control": 2
+        },
+        {
+          "elapsed": 87.41925975000049,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 87.564006079,
+          "time_control": 2
+        },
+        {
+          "elapsed": 88.42508712500421,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 88.569812528,
+          "time_control": 2
+        },
+        {
+          "elapsed": 89.42922962500597,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 89.573958374,
+          "time_control": 2
+        },
+        {
+          "elapsed": 90.43513179167348,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 90.579835085,
+          "time_control": 2
+        },
+        {
+          "elapsed": 91.43895154166967,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 91.583681683,
+          "time_control": 2
+        },
+        {
+          "elapsed": 92.44374158333812,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 92.588479668,
+          "time_control": 2
+        },
+        {
+          "elapsed": 93.45017858333449,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 93.594914325,
+          "time_control": 2
+        },
+        {
+          "elapsed": 94.4545825416717,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 94.599309193,
+          "time_control": 2
+        },
+        {
+          "elapsed": 95.45894383333507,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 95.603668882,
+          "time_control": 2
+        },
+        {
+          "elapsed": 96.46070454167057,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 96.605435108,
+          "time_control": 2
+        },
+        {
+          "elapsed": 97.46928583333647,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 97.614007637,
+          "time_control": 2
+        },
+        {
+          "elapsed": 98.47369358333526,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 98.618414003,
+          "time_control": 2
+        },
+        {
+          "elapsed": 99.47925691666751,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 99.623976271,
+          "time_control": 2
+        },
+        {
+          "elapsed": 100.48378529166803,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 100.628499013,
+          "time_control": 2
+        },
+        {
+          "elapsed": 101.48895566666761,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 101.63368073,
+          "time_control": 2
+        },
+        {
+          "elapsed": 102.49305341667059,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 102.637767622,
+          "time_control": 2
+        },
+        {
+          "elapsed": 103.4998030416682,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 103.644518902,
+          "time_control": 2
+        },
+        {
+          "elapsed": 104.5044983333355,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 104.649205831,
+          "time_control": 2
+        },
+        {
+          "elapsed": 105.51004466666927,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 105.654777054,
+          "time_control": 2
+        },
+        {
+          "elapsed": 106.5138579583363,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 106.65857976,
+          "time_control": 2
+        },
+        {
+          "elapsed": 107.514336083339,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 107.659048196,
+          "time_control": 2
+        },
+        {
+          "elapsed": 108.52077104167256,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 108.665499964,
+          "time_control": 2
+        },
+        {
+          "elapsed": 109.52468791667343,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 109.669415046,
+          "time_control": 2
+        },
+        {
+          "elapsed": 110.5290499166731,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 110.67375451,
+          "time_control": 2
+        },
+        {
+          "elapsed": 111.53883787500672,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 111.683539154,
+          "time_control": 2
+        },
+        {
+          "elapsed": 112.54378633333545,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 112.688508862,
+          "time_control": 2
+        },
+        {
+          "elapsed": 113.54950604167243,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 113.694208343,
+          "time_control": 2
+        },
+        {
+          "elapsed": 114.55066191666992,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 114.695379576,
+          "time_control": 2
+        },
+        {
+          "elapsed": 115.5515345833337,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 115.696241392,
+          "time_control": 2
+        },
+        {
+          "elapsed": 116.56013695833826,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 116.704837087,
+          "time_control": 2
+        },
+        {
+          "elapsed": 117.56302275000053,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 117.707706188,
+          "time_control": 2
+        },
+        {
+          "elapsed": 118.56675154167169,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 118.711457027,
+          "time_control": 2
+        },
+        {
+          "elapsed": 119.57716066666762,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 119.72185334,
+          "time_control": 2
+        },
+        {
+          "elapsed": 120.58509191666963,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 120.729748725,
+          "time_control": 2
+        },
+        {
+          "elapsed": 121.58894808333571,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 121.733652252,
+          "time_control": 2
+        },
+        {
+          "elapsed": 122.59449391667295,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 122.739180012,
+          "time_control": 2
+        },
+        {
+          "elapsed": 123.59743204167171,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 123.742133319,
+          "time_control": 2
+        },
+        {
+          "elapsed": 124.59965187500347,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 124.744351724,
+          "time_control": 2
+        },
+        {
+          "elapsed": 125.61010895833897,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 125.754799419,
+          "time_control": 2
+        },
+        {
+          "elapsed": 126.61388387500483,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 126.758573409,
+          "time_control": 2
+        },
+        {
+          "elapsed": 127.6191736666733,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 127.763861866,
+          "time_control": 2
+        },
+        {
+          "elapsed": 128.62056395833497,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 128.765260229,
+          "time_control": 2
+        },
+        {
+          "elapsed": 129.62916983333707,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 129.77386932,
+          "time_control": 2
+        },
+        {
+          "elapsed": 130.63514991667034,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 130.77980498,
+          "time_control": 2
+        },
+        {
+          "elapsed": 131.637169083333,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 131.781857169,
+          "time_control": 2
+        },
+        {
+          "elapsed": 132.63842433333775,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 132.783114147,
+          "time_control": 2
+        },
+        {
+          "elapsed": 133.64139979166794,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 133.786085347,
+          "time_control": 2
+        },
+        {
+          "elapsed": 134.64872195833595,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 134.79339565,
+          "time_control": 2
+        },
+        {
+          "elapsed": 135.64972366666916,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 135.794407168,
+          "time_control": 2
+        },
+        {
+          "elapsed": 136.65046875000553,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 136.795146854,
+          "time_control": 2
+        },
+        {
+          "elapsed": 137.65455158333498,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 137.799235684,
+          "time_control": 2
+        },
+        {
+          "elapsed": 138.65779841667245,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 138.802487493,
+          "time_control": 2
+        },
+        {
+          "elapsed": 139.66390766666882,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 139.8086013,
+          "time_control": 2
+        },
+        {
+          "elapsed": 140.66932841666858,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 140.81397214,
+          "time_control": 2
+        },
+        {
+          "elapsed": 141.67134579167032,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 141.816018808,
+          "time_control": 2
+        },
+        {
+          "elapsed": 142.67196845833678,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 142.816642789,
+          "time_control": 2
+        },
+        {
+          "elapsed": 143.67866312499973,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 143.823315243,
+          "time_control": 2
+        },
+        {
+          "elapsed": 144.68901675000234,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 144.833701013,
+          "time_control": 2
+        },
+        {
+          "elapsed": 145.69504533333384,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 145.839712876,
+          "time_control": 2
+        },
+        {
+          "elapsed": 146.6989594583356,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 146.843616316,
+          "time_control": 2
+        },
+        {
+          "elapsed": 147.70193737500085,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 147.846606747,
+          "time_control": 2
+        },
+        {
+          "elapsed": 148.70859945833945,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 148.853266901,
+          "time_control": 2
+        },
+        {
+          "elapsed": 149.71081504166796,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 149.855486887,
+          "time_control": 2
+        },
+        {
+          "elapsed": 150.71264916667133,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 150.857282075,
+          "time_control": 2
+        },
+        {
+          "elapsed": 151.7217569166678,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 151.86641597,
+          "time_control": 2
+        },
+        {
+          "elapsed": 152.72904204166844,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 152.873700679,
+          "time_control": 2
+        },
+        {
+          "elapsed": 153.732325208337,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 153.876984229,
+          "time_control": 2
+        },
+        {
+          "elapsed": 154.73900062500616,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 154.883657772,
+          "time_control": 2
+        },
+        {
+          "elapsed": 155.74512341667287,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 155.889793019,
+          "time_control": 2
+        },
+        {
+          "elapsed": 156.7497329583348,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 156.89439573,
+          "time_control": 2
+        },
+        {
+          "elapsed": 157.75466862500616,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 157.899320794,
+          "time_control": 2
+        },
+        {
+          "elapsed": 158.75941454167332,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 158.904073211,
+          "time_control": 2
+        },
+        {
+          "elapsed": 159.76398912500008,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 159.908653925,
+          "time_control": 2
+        },
+        {
+          "elapsed": 160.76929733333964,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 160.91391535,
+          "time_control": 2
+        },
+        {
+          "elapsed": 161.774886208339,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 161.919545632,
+          "time_control": 2
+        },
+        {
+          "elapsed": 162.7791600000055,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 162.923824831,
+          "time_control": 2
+        },
+        {
+          "elapsed": 163.78379787500307,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 163.928460544,
+          "time_control": 2
+        },
+        {
+          "elapsed": 164.78748208333855,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 164.93213112,
+          "time_control": 2
+        },
+        {
+          "elapsed": 165.7942989583389,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 165.938950012,
+          "time_control": 2
+        },
+        {
+          "elapsed": 166.7958302916668,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 166.940477711,
+          "time_control": 2
+        },
+        {
+          "elapsed": 167.80467466667324,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 167.949330969,
+          "time_control": 2
+        },
+        {
+          "elapsed": 168.8076218750066,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 168.952261502,
+          "time_control": 2
+        },
+        {
+          "elapsed": 169.81400658333587,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 169.958649028,
+          "time_control": 2
+        },
+        {
+          "elapsed": 170.81934066666872,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 170.963950159,
+          "time_control": 2
+        },
+        {
+          "elapsed": 171.8241005416712,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 171.968745419,
+          "time_control": 2
+        },
+        {
+          "elapsed": 172.8291197083381,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 172.973752419,
+          "time_control": 2
+        },
+        {
+          "elapsed": 173.8304141250046,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 173.975058242,
+          "time_control": 2
+        },
+        {
+          "elapsed": 174.83906183333602,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 174.983705571,
+          "time_control": 2
+        },
+        {
+          "elapsed": 175.84128983333358,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 175.98593684,
+          "time_control": 2
+        },
+        {
+          "elapsed": 176.84943466667028,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 176.99408234,
+          "time_control": 2
+        },
+        {
+          "elapsed": 177.85144620833307,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 177.996079744,
+          "time_control": 2
+        },
+        {
+          "elapsed": 178.85939920833334,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 179.004038209,
+          "time_control": 2
+        },
+        {
+          "elapsed": 179.8641142500055,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 180.008733495,
+          "time_control": 2
+        },
+        {
+          "elapsed": 180.86928566666757,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 181.013930061,
+          "time_control": 2
+        },
+        {
+          "elapsed": 181.87321925000288,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 182.017854813,
+          "time_control": 2
+        },
+        {
+          "elapsed": 182.8792433750059,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 183.023866624,
+          "time_control": 2
+        },
+        {
+          "elapsed": 183.88396733333502,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 184.028589253,
+          "time_control": 2
+        },
+        {
+          "elapsed": 184.88851645833347,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 185.033156643,
+          "time_control": 2
+        },
+        {
+          "elapsed": 185.89501900000323,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 186.039653693,
+          "time_control": 2
+        },
+        {
+          "elapsed": 186.89879979167017,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 187.043434471,
+          "time_control": 2
+        },
+        {
+          "elapsed": 187.90257708333957,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 188.047197883,
+          "time_control": 2
+        },
+        {
+          "elapsed": 188.90509254166682,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 189.049718575,
+          "time_control": 2
+        },
+        {
+          "elapsed": 189.91398712500086,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 190.058580599,
+          "time_control": 2
+        },
+        {
+          "elapsed": 190.91907450000144,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 191.063699745,
+          "time_control": 2
+        },
+        {
+          "elapsed": 191.92464912500145,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 192.069274086,
+          "time_control": 2
+        },
+        {
+          "elapsed": 192.92928008333547,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 193.073895883,
+          "time_control": 2
+        },
+        {
+          "elapsed": 193.93333916667325,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 194.077962599,
+          "time_control": 2
+        },
+        {
+          "elapsed": 194.93888354166847,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 195.083498203,
+          "time_control": 2
+        },
+        {
+          "elapsed": 195.9451473750014,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 196.089763128,
+          "time_control": 2
+        },
+        {
+          "elapsed": 196.94827354166773,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 197.092878674,
+          "time_control": 2
+        },
+        {
+          "elapsed": 197.95468583333422,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 198.09929665,
+          "time_control": 2
+        },
+        {
+          "elapsed": 198.9588945833384,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 199.103511563,
+          "time_control": 2
+        },
+        {
+          "elapsed": 199.95915625000634,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 200.103757125,
+          "time_control": 2
+        },
+        {
+          "elapsed": 200.96046958333318,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 201.105096601,
+          "time_control": 2
+        },
+        {
+          "elapsed": 201.96832208333944,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 202.112942722,
+          "time_control": 2
+        },
+        {
+          "elapsed": 202.97598358333926,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 203.12059833,
+          "time_control": 2
+        },
+        {
+          "elapsed": 203.98433175000537,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 204.128956396,
+          "time_control": 2
+        },
+        {
+          "elapsed": 204.98886520833912,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 205.133488155,
+          "time_control": 2
+        },
+        {
+          "elapsed": 205.98920891666785,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 206.133807326,
+          "time_control": 2
+        },
+        {
+          "elapsed": 206.99558262500068,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 207.14019547,
+          "time_control": 2
+        },
+        {
+          "elapsed": 208.00058270833688,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 208.145191873,
+          "time_control": 2
+        },
+        {
+          "elapsed": 209.0075410000063,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 209.152147342,
+          "time_control": 2
+        },
+        {
+          "elapsed": 210.01399912500347,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 210.158550953,
+          "time_control": 2
+        },
+        {
+          "elapsed": 211.01918666667189,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 211.163779578,
+          "time_control": 2
+        },
+        {
+          "elapsed": 212.02067108333722,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 212.165262441,
+          "time_control": 2
+        },
+        {
+          "elapsed": 213.02905108333653,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 213.173638425,
+          "time_control": 2
+        },
+        {
+          "elapsed": 214.03044041666726,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 214.175014729,
+          "time_control": 2
+        },
+        {
+          "elapsed": 215.03891133333673,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 215.183489722,
+          "time_control": 2
+        },
+        {
+          "elapsed": 216.04506237500027,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 216.18966192,
+          "time_control": 2
+        },
+        {
+          "elapsed": 217.04865625000093,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 217.193242683,
+          "time_control": 2
+        },
+        {
+          "elapsed": 218.0546454583382,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 218.199236494,
+          "time_control": 2
+        },
+        {
+          "elapsed": 219.05733716666873,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 219.201923306,
+          "time_control": 2
+        },
+        {
+          "elapsed": 220.0576987083332,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 220.202221809,
+          "time_control": 2
+        },
+        {
+          "elapsed": 221.06924095833529,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 221.2138267,
+          "time_control": 2
+        },
+        {
+          "elapsed": 222.07457324999996,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 222.219152408,
+          "time_control": 2
+        },
+        {
+          "elapsed": 223.07910954167164,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 223.22368786,
+          "time_control": 2
+        },
+        {
+          "elapsed": 224.08509233333461,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 224.229674784,
+          "time_control": 2
+        },
+        {
+          "elapsed": 225.0892562916706,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 225.233827752,
+          "time_control": 2
+        },
+        {
+          "elapsed": 226.09017579167266,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 226.234747512,
+          "time_control": 2
+        },
+        {
+          "elapsed": 227.09981687500112,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 227.244392085,
+          "time_control": 2
+        },
+        {
+          "elapsed": 228.10470879166678,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 228.249291071,
+          "time_control": 2
+        },
+        {
+          "elapsed": 229.10942358333705,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 229.254007696,
+          "time_control": 2
+        },
+        {
+          "elapsed": 230.1113683750009,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 230.255924059,
+          "time_control": 2
+        },
+        {
+          "elapsed": 231.11904220833821,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 231.263617751,
+          "time_control": 2
+        },
+        {
+          "elapsed": 232.12511162500596,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 232.269679325,
+          "time_control": 2
+        },
+        {
+          "elapsed": 233.127127416672,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 233.271686661,
+          "time_control": 2
+        },
+        {
+          "elapsed": 234.1340396250016,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 234.27861059,
+          "time_control": 2
+        },
+        {
+          "elapsed": 235.13899070833577,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 235.283554526,
+          "time_control": 2
+        },
+        {
+          "elapsed": 236.14501404167095,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 236.289570882,
+          "time_control": 2
+        },
+        {
+          "elapsed": 237.15012879166898,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 237.294697668,
+          "time_control": 2
+        },
+        {
+          "elapsed": 238.1528487500036,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 238.297410489,
+          "time_control": 2
+        },
+        {
+          "elapsed": 239.16015129166772,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 239.304708179,
+          "time_control": 2
+        },
+        {
+          "elapsed": 240.1641690000033,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 240.308675767,
+          "time_control": 2
+        },
+        {
+          "elapsed": 241.1692912083381,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 241.313844327,
+          "time_control": 2
+        },
+        {
+          "elapsed": 242.17504691667273,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 242.319605523,
+          "time_control": 2
+        },
+        {
+          "elapsed": 243.17942491667054,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 243.323974402,
+          "time_control": 2
+        },
+        {
+          "elapsed": 244.18479666666826,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 244.329345141,
+          "time_control": 2
+        },
+        {
+          "elapsed": 245.18897475000267,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 245.333513309,
+          "time_control": 2
+        },
+        {
+          "elapsed": 246.19503516666737,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 246.339581951,
+          "time_control": 2
+        },
+        {
+          "elapsed": 247.20012229167332,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 247.344671607,
+          "time_control": 2
+        },
+        {
+          "elapsed": 248.2047770000063,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 248.349322027,
+          "time_control": 2
+        },
+        {
+          "elapsed": 249.2101309583377,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 249.354670382,
+          "time_control": 2
+        },
+        {
+          "elapsed": 250.21399041666882,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 250.358501036,
+          "time_control": 2
+        },
+        {
+          "elapsed": 251.21812279167352,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 251.362657037,
+          "time_control": 2
+        },
+        {
+          "elapsed": 252.22409658333345,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 252.368649205,
+          "time_control": 2
+        },
+        {
+          "elapsed": 253.229531208337,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 253.374062059,
+          "time_control": 2
+        },
+        {
+          "elapsed": 254.23008337500505,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 254.374624168,
+          "time_control": 2
+        },
+        {
+          "elapsed": 255.2318460000024,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 255.376373382,
+          "time_control": 2
+        },
+        {
+          "elapsed": 256.2420147083394,
+          "item_error": null,
+          "item_status": "readyToPlay",
+          "player_seconds": 255.86068027210885,
+          "time_control": 0
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "remote_or_catalog_used": false,
+  "runner_source_filename": "output/one-song-acceptance/2026-09-07/native-studio/NativeTransportStudioAcceptance.swift",
+  "runner_source_sha256": "d603baa0e391ecf3e3853658280682988ecf0da44d2d4cbe7e3f12d0a35e5709",
+  "schema": "native-transport-acceptance-v1",
+  "started_at": "2026-09-07T12:10:34Z",
+  "updated_at": "2026-09-07T12:15:28Z"
+}

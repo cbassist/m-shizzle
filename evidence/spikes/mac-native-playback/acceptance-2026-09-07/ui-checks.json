@@ -1,0 +1,152 @@
+{
+  "checks": [
+    {
+      "check": "test window remains hidden",
+      "passed": true
+    },
+    {
+      "check": "constructed event resolves test window",
+      "passed": true
+    },
+    {
+      "check": "text editor can receive test focus",
+      "passed": true
+    },
+    {
+      "check": "text editor preserves 1 input",
+      "passed": true
+    },
+    {
+      "check": "text editor preserves m input",
+      "passed": true
+    },
+    {
+      "check": "text editor preserves s input",
+      "passed": true
+    },
+    {
+      "check": "text editor preserves Space input",
+      "passed": true
+    },
+    {
+      "check": "stem slider can receive test focus",
+      "passed": true
+    },
+    {
+      "check": "number 1 focuses its stem",
+      "passed": true
+    },
+    {
+      "check": "number 2 focuses its stem",
+      "passed": true
+    },
+    {
+      "check": "number 3 focuses its stem",
+      "passed": true
+    },
+    {
+      "check": "number 4 focuses its stem",
+      "passed": true
+    },
+    {
+      "check": "number 5 focuses its stem",
+      "passed": true
+    },
+    {
+      "check": "number 6 focuses its stem",
+      "passed": true
+    },
+    {
+      "check": "Right wraps last stem to first",
+      "passed": true
+    },
+    {
+      "check": "Left wraps first stem to last",
+      "passed": true
+    },
+    {
+      "check": "Up raises actual mix gain by five percent",
+      "passed": true
+    },
+    {
+      "check": "Shift Down lowers actual mix gain by one percent",
+      "passed": true
+    },
+    {
+      "check": "Up clamps at unity",
+      "passed": true
+    },
+    {
+      "check": "Down clamps at zero",
+      "passed": true
+    },
+    {
+      "check": "Space mutes the focused stem in actual mix",
+      "passed": true
+    },
+    {
+      "check": "M restores the focused stem in actual mix",
+      "passed": true
+    },
+    {
+      "check": "S solos focused stem and silences other mix inputs",
+      "passed": true
+    },
+    {
+      "check": "repeated S does not toggle solo again",
+      "passed": true
+    },
+    {
+      "check": "S restores other stems when solo clears",
+      "passed": true
+    },
+    {
+      "check": "Command-modified key bypasses local mixer shortcut",
+      "passed": true
+    },
+    {
+      "check": "Tab key-view links run through all stems then master",
+      "passed": true
+    },
+    {
+      "check": "loading-guard check positions paused session",
+      "passed": true
+    },
+    {
+      "check": "play handler cannot resume old session while loading",
+      "passed": true
+    },
+    {
+      "check": "restart handler cannot seek old session while loading",
+      "passed": true
+    },
+    {
+      "check": "skip handler cannot seek old session while loading",
+      "passed": true
+    },
+    {
+      "check": "filter preserves stale notice with retained catalog",
+      "passed": true
+    },
+    {
+      "check": "search preserves stale notice with zero results",
+      "passed": true
+    },
+    {
+      "check": "sorting preserves stale notice",
+      "passed": true
+    },
+    {
+      "check": "Return loads the selected catalog row through its callback",
+      "passed": true
+    },
+    {
+      "check": "keyboard checks never show a window",
+      "passed": true
+    }
+  ],
+  "failed": 0,
+  "limits": "Direct handler/responder tests in a hidden window; does not validate OS-delivered events, visual focus, or physical audio.",
+  "passed": 36,
+  "suite": "native-ui-handlers"
+}
